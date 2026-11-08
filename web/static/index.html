@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic Research MCP</title>
+<link rel="stylesheet" href="/static/style.css?v=__ASSET_VERSION__">
+</head>
+<body>
+<div class="shell">
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">Academic Research</div>
+        <div class="brand-sub">MCP 观测台</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item" href="#overview" data-target="overview">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 19h16M4 19V5"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg>
+        总览
+      </a>
+      <a class="nav-item" href="#quota" data-target="quota">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 12l4-4"/><path d="M16 8v3M16 8h-3"/></svg>
+        API 配额
+      </a>
+      <a class="nav-item" href="#search" data-target="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        检索测试
+      </a>
+      <a class="nav-item" href="#logs" data-target="logs">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        检索日志
+      </a>
+      <a class="nav-item" href="#config" data-target="config">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="14" r="4"/><path d="M11 11L20 4M16 5l2 2M13.5 7.5l2 2"/></svg>
+        Key 配置
+      </a>
+      <a class="nav-item" href="#connect" data-target="connect">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+        Agent 接入
+      </a>
+      <a class="nav-item" href="#docs" data-target="docs">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 6c-1.5-1.5-4-2-7-2v15c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2V4c-3 0-5.5.5-7 2z"/><path d="M12 6v15"/></svg>
+        文档教程
+      </a>
+      <a class="nav-item" href="#arch" data-target="arch">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg>
+        架构配置
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div id="uptime" class="meta"></div>
+      <div id="env-dots" class="dots"></div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <header class="topbar">
+      <h1 id="page-title">总览</h1>
+      <div class="topbar-actions">
+        <span class="pill" id="pill-status">运行中</span>
+        <button class="sec small" onclick="refreshAll()">刷新</button>
+      </div>
+    </header>
+
+    <!-- 总览 -->
+    <section class="section" id="s-overview">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value" id="s-papers">–</div><div class="stat-label">累计检索文献</div></div>
+        <div class="stat-card"><div class="stat-value" id="s-queries">–</div><div class="stat-label">API 调用总数</div></div>
+        <div class="stat-card"><div class="stat-value" id="s-avg">–</div><div class="stat-label">平均响应耗时</div></div>
+        <div class="stat-card"><div class="stat-value" id="s-cached">–</div><div class="stat-label">缓存条目</div></div>
+        <div class="stat-card"><div class="stat-value" id="s-hits">–</div><div class="stat-label">缓存命中</div></div>
+        <div class="stat-card"><div class="stat-value" id="s-errors">–</div><div class="stat-label">失败调用</div></div>
+      </div>
+
+      <div class="card">
+        <h2>近二十四小时活动
+          <span class="legend"><i class="dot ok"></i>成功<i class="dot hit"></i>缓存命中<i class="dot err"></i>失败</span>
+        </h2>
+        <div id="trend" class="trend"><span class="meta">暂无数据</span></div>
+      </div>
+
+      <div class="card">
+        <h2>数据源明细</h2>
+        <table class="provider-table">
+          <thead><tr><th>数据源</th><th>调用次数</th><th>平均耗时</th><th>取回文献</th><th>API 返回条目</th></tr></thead>
+          <tbody id="providers"><tr><td colspan="5" class="meta">暂无数据</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- API 配额 -->
+    <section class="section" id="s-quota" hidden>
+      <div class="card">
+        <h2>API 配额<span class="h-note">自响应头实时捕获</span></h2>
+        <div id="rate-limits" class="rate-grid">
+          <span class="meta">尚无配额数据。发起一次检索后，支持配额响应头的服务商会显示在这里。</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>配额说明</h2>
+        <ul class="tips">
+          <li><b>OpenAlex</b>：响应头实时返回余量，匿名额度 10 万次/天。</li>
+          <li><b>Semantic Scholar</b>：匿名请求不返回配额头；配置 API Key 后方才显示。</li>
+          <li><b>Tavily</b>：按 credit 计费，免费额度可在其控制台查看。</li>
+          <li>配额数据保存于本地 SQLite，MCP Server 与本界面共享。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 检索测试 -->
+    <section class="section" id="s-search" hidden>
+      <div class="card">
+        <h2>检索</h2>
+        <div class="grid">
+          <div><label>检索词</label><input id="q" value="TrustZone side-channel attack"></div>
+          <div><label>年份（可选，如 2022–2026）</label><input id="year" placeholder="留空不限"></div>
+          <div><label>数据源</label>
+            <select id="src">
+              <option value="">全部（聚合去重）</option>
+              <option value="semantic_scholar">仅 Semantic Scholar</option>
+              <option value="openalex">仅 OpenAlex</option>
+            </select></div>
+          <div><label>每源条数</label><input id="limit" type="number" value="5" min="1" max="100"></div>
+        </div>
+        <div class="btn-row">
+          <button onclick="doSearch()">搜索论文</button>
+          <button class="sec" onclick="doAuthors()">搜索作者</button>
+        </div>
+        <div id="results"></div>
+      </div>
+    </section>
+
+    <!-- 检索日志 -->
+    <section class="section" id="s-logs" hidden>
+      <div class="card">
+        <h2>检索日志<span class="h-note">最近 100 条</span></h2>
+        <table>
+          <thead><tr><th>时间</th><th>数据源</th><th>接口</th><th>参数</th><th>状态</th><th>耗时</th><th>条目</th></tr></thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Key 配置 -->
+    <section class="section" id="s-config" hidden>
+      <div class="card">
+        <h2>API Key<span id="env-badges"></span></h2>
+        <div class="grid">
+          <div><label>Semantic Scholar API Key（建议）</label><input id="S2" type="password" placeholder="未配置也能用，但限流严格"></div>
+          <div><label>OpenAlex Email（礼貌池，推荐填）</label><input id="OAE" placeholder="you@example.edu"></div>
+          <div><label>OpenAlex API Key（可选）</label><input id="OAK" type="password"></div>
+          <div><label>Web 检索 Provider</label>
+            <select id="WSP"><option value="none">none（未启用）</option><option value="tavily">tavily</option></select></div>
+          <div><label>Tavily API Key（search_web 需要）</label><input id="TAV" type="password"></div>
+        </div>
+        <div class="btn-row">
+          <button onclick="saveEnv()">保存</button>
+          <button class="sec" onclick="loadEnv()">刷新</button>
+        </div>
+        <p class="meta note">保存写入项目根目录 <code>.env</code>；MCP Server 重启后生效。免费申请方法见「文档教程」。</p>
+      </div>
+    </section>
+
+    <!-- Agent 接入 -->
+    <section class="section" id="s-connect" hidden>
+      <div class="card">
+        <h2>连接信息<span class="h-note">MCP 与 WebUI 共用一个端口，外部只需开放一个</span></h2>
+        <div class="grid">
+          <div><label>服务器地址（IP 或域名，其他设备可达）</label>
+            <input id="conn-host" placeholder="如 192.168.0.152" oninput="renderConnect()">
+          </div>
+        </div>
+        <p class="meta note" id="conn-endpoint-note"></p>
+      </div>
+
+      <div class="card">
+        <h2>方式一：正式接入（加入 MCP 配置）<span class="h-note">长期使用，工具完整</span></h2>
+        <div class="btn-row"><button onclick="copySnippet('conn-prompt', this)">复制 Prompt</button></div>
+        <pre class="snippet" id="conn-prompt"></pre>
+      </div>
+
+      <div class="card">
+        <h2>方式二：临时使用一次（不加入 MCP 配置）<span class="h-note">直接调 HTTP 接口，即用即走</span></h2>
+        <p class="meta">无需注册 MCP 服务器：让 Agent 直接 curl 本服务的 HTTP 接口即可完成一次检索。适合临时借用、快速验证。</p>
+        <div class="btn-row"><button onclick="copySnippet('conn-once', this)">复制 Prompt</button></div>
+        <pre class="snippet" id="conn-once"></pre>
+      </div>
+
+      <div class="card">
+        <h2>各客户端接入命令</h2>
+        <div id="conn-snippets"></div>
+      </div>
+    </section>
+
+    <!-- 文档教程 -->
+    <section class="section" id="s-docs" hidden>
+      <div class="card">
+        <h2>获取免费的 API</h2>
+        <p class="intro">
+          本项目仅需两个学术数据源即可运行：<b>OpenAlex（完全免费，无需 Key）</b>与
+          <b>Semantic Scholar（免费 Key，额度更稳）</b>。网页检索为可选项。
+        </p>
+
+        <div class="doc-grid">
+
+          <div class="doc-card">
+            <div class="doc-head"><b>OpenAlex</b><span class="tag">免费 · 无需 Key</span></div>
+            <div class="doc-body">
+              完全开放的学术图谱，每日 10 万次调用。填 <code>OPENALEX_EMAIL</code>
+              进入礼貌池即可获得更稳定的额度，无需注册申请。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://docs.openalex.org/" target="_blank" rel="noopener">API 文档</a>
+              <a class="btn ghost" href="https://openalex.org/settings/api" target="_blank" rel="noopener">Key 设置页</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>Semantic Scholar</b><span class="tag">免费</span></div>
+            <div class="doc-body">
+              论文检索与引用图谱最全。匿名可用但限流严格且易 429；
+              免费申请 Key 后额度显著提升，填表后数分钟内邮件送达。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://www.semanticscholar.org/product/api#api-key-form" target="_blank" rel="noopener">申请免费 Key</a>
+              <a class="btn ghost" href="https://api.semanticscholar.org/api-docs/" target="_blank" rel="noopener">API 文档</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>Tavily</b><span class="tag">免费额度</span></div>
+            <div class="doc-body">
+              面向语言模型的网页搜索与正文提取，每月 1000 credits 免费。
+              注册后在控制台复制 <code>tvly-</code> 开头的 Key，并设
+              <code>WEB_SEARCH_PROVIDER=tavily</code>。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://app.tavily.com/" target="_blank" rel="noopener">注册获取 Key</a>
+              <a class="btn ghost" href="https://docs.tavily.com/" target="_blank" rel="noopener">文档</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>Brave Search</b><span class="tag dim">可选替代</span></div>
+            <div class="doc-body">
+              Tavily 之外的网页检索替代，免费档约 2000 次/月。
+              接入方式：在 <code>providers/web_search.py</code> 实现同名接口。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://brave.com/search/api/" target="_blank" rel="noopener">免费申请</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>arXiv</b><span class="tag">免费 · 无需 Key</span></div>
+            <div class="doc-body">
+              预印本全文与元数据。适合作为下一阶段的数据源，在
+              <code>providers/</code> 增加一个实现即可，主程序无需改动。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener">API 文档</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>Crossref</b><span class="tag">免费 · 无需 Key</span></div>
+            <div class="doc-body">
+              全球 DOI 注册库，元数据权威。请求附带 <code>mailto</code>
+              进入礼貌池。适合补齐 DOI、期刊与出版信息。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" target="_blank" rel="noopener">REST API</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>DBLP</b><span class="tag">免费 · 无需 Key</span></div>
+            <div class="doc-body">
+              计算机领域会议与期刊书目最为准确，适合核对会议名与年份。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://dblp.org/faq/How+to+use+the+dblp+search+API.html" target="_blank" rel="noopener">API 说明</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>Unpaywall</b><span class="tag">免费 · 需邮箱</span></div>
+            <div class="doc-body">
+              依据 DOI 查询合法开放获取的 PDF 地址，仅需邮箱参数。
+              可为 <code>pdf_url</code> 字段补充更多 OA 链接。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://unpaywall.org/products/api" target="_blank" rel="noopener">API 说明</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head"><b>PubMed E-utilities</b><span class="tag">免费 · 无需 Key</span></div>
+            <div class="doc-body">
+              生物医学文献权威来源。附 Key 可提升三倍速率，不带 Key 亦可用。
+            </div>
+            <div class="doc-actions">
+              <a class="btn" href="https://www.ncbi.nlm.nih.gov/books/NBK25497/" target="_blank" rel="noopener">API 文档</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>接入与开发文档</h2>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-head"><b>Agent 接入指南</b></div>
+            <div class="doc-body">Pi、Claude Desktop、Cursor、Cline 的配置方式，以及远程 HTTP 接入。</div>
+            <div class="doc-actions"><a class="btn ghost" href="/docs/INTEGRATION.md" target="_blank" rel="noopener">INTEGRATION.md</a></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-head"><b>一键启动与使用</b></div>
+            <div class="doc-body">start.sh 启停 MCP 服务与 WebUI、端口与防火墙配置、常见问题。</div>
+            <div class="doc-actions"><a class="btn ghost" href="/docs/docs/USAGE.md" target="_blank" rel="noopener">docs/USAGE.md</a></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-head"><b>设计文稿</b></div>
+            <div class="doc-body">架构、统一数据模型、可靠性设计与评审记录。</div>
+            <div class="doc-actions"><a class="btn ghost" href="/docs/DESIGN.md" target="_blank" rel="noopener">DESIGN.md</a></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-head"><b>MCP Python SDK</b></div>
+            <div class="doc-body">官方 SDK 文档与示例，扩展工具时参考。</div>
+            <div class="doc-actions"><a class="btn ghost" href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-head"><b>uv 包管理器</b></div>
+            <div class="doc-body">本项目使用 uv 安装与运行。</div>
+            <div class="doc-actions"><a class="btn ghost" href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">文档</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 架构配置 -->
+    <section class="section" id="s-arch" hidden>
+      <div class="card">
+        <h2>系统架构（实时）<span class="h-note" id="arch-live">探测中…</span></h2>
+        <div class="arch-status" id="arch-status"></div>
+
+        <div class="diagram-wrap">
+          <svg class="diagram" viewBox="0 0 960 470" role="img" aria-label="系统架构图">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+              </marker>
+              <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#3a4055"/>
+              </marker>
+            </defs>
+
+            <!-- 列标题 -->
+            <text class="dg-col-title" x="16" y="24">MCP 客户端</text>
+            <text class="dg-col-title" x="250" y="24">服务端进程</text>
+            <text class="dg-col-title" x="560" y="24">数据源适配</text>
+            <text class="dg-col-title" x="800" y="24">外部 API</text>
+
+            <!-- 客户端群组 -->
+            <rect class="dg-node dg-group" x="16" y="44" width="176" height="196" rx="8"/>
+            <text class="dg-label" x="32" y="70">Pi Agent</text>
+            <text class="dg-label" x="32" y="106">Claude Desktop</text>
+            <text class="dg-label" x="32" y="142">Cursor / Cline</text>
+            <text class="dg-label" x="32" y="178">远程服务器 ×N</text>
+            <text class="dg-sub" x="32" y="210">stdio / HTTP</text>
+
+            <!-- 服务端：工具层 -->
+            <rect class="dg-node dg-core" x="250" y="52" width="230" height="76" rx="8"/>
+            <text class="dg-title" x="266" y="80">FastMCP 服务端</text>
+            <text class="dg-sub" x="266" y="102">7 个工具 · 参数校验 · 错误归一</text>
+            <text class="dg-badge" id="dg-tools-badge" x="266" y="120">stdio + streamable-http</text>
+
+            <!-- 服务端：聚合层 -->
+            <rect class="dg-node dg-core" x="250" y="160" width="230" height="80" rx="8"/>
+            <text class="dg-title" x="266" y="188">aggregator</text>
+            <text class="dg-sub" x="266" y="209">并发查询 · DOI 去重 · 自动降级</text>
+            <text class="dg-badge" id="dg-agg-badge" x="266" y="228">重试 3 次 · 超时 30s</text>
+
+            <!-- 缓存 -->
+            <rect class="dg-node" x="250" y="292" width="230" height="72" rx="8"/>
+            <text class="dg-title" x="266" y="318">cache · SQLite/WAL</text>
+            <text class="dg-sub" x="266" y="338">缓存 · 检索日志 · 配额</text>
+            <text class="dg-badge" id="dg-cache-badge" x="266" y="356">—</text>
+
+            <!-- WebUI -->
+            <rect class="dg-node dg-dim" x="16" y="292" width="176" height="72" rx="8"/>
+            <text class="dg-title" x="32" y="318">WebUI</text>
+            <text class="dg-sub" x="32" y="338">观测台 · 配置</text>
+            <text class="dg-badge" x="32" y="356">独立进程</text>
+
+            <!-- 数据源适配层 -->
+            <g id="dg-prov-s2">
+              <rect class="dg-node dg-prov" x="560" y="52" width="200" height="76" rx="8"/>
+              <circle class="dg-dot" id="dot-s2" cx="744" cy="68" r="5"/>
+              <text class="dg-title" x="576" y="80">Semantic Scholar</text>
+              <text class="dg-sub" x="576" y="101">检索 · 引用（首选）</text>
+              <text class="dg-badge" id="badge-s2" x="576" y="119">—</text>
+            </g>
+            <g id="dg-prov-oa">
+              <rect class="dg-node dg-prov" x="560" y="162" width="200" height="76" rx="8"/>
+              <circle class="dg-dot" id="dot-oa" cx="744" cy="178" r="5"/>
+              <text class="dg-title" x="576" y="190">OpenAlex</text>
+              <text class="dg-sub" x="576" y="211">兜底 · 免 Key</text>
+              <text class="dg-badge" id="badge-oa" x="576" y="229">—</text>
+            </g>
+            <g id="dg-prov-web">
+              <rect class="dg-node dg-prov dg-dim" x="560" y="272" width="200" height="76" rx="8"/>
+              <circle class="dg-dot" id="dot-web" cx="744" cy="288" r="5"/>
+              <text class="dg-title" x="576" y="300">Web 检索链</text>
+              <text class="dg-sub" x="576" y="321">SearXNG → Tavily 级联</text>
+              <text class="dg-badge" id="badge-web" x="576" y="339">未配置</text>
+            </g>
+
+            <!-- 外部 API -->
+            <g id="dg-api-s2">
+              <rect class="dg-node dg-api" x="800" y="52" width="144" height="76" rx="8"/>
+              <text class="dg-title" x="816" y="82">S2 Graph API</text>
+              <text class="dg-badge" id="api-s2" x="816" y="104">—</text>
+            </g>
+            <g id="dg-api-oa">
+              <rect class="dg-node dg-api" x="800" y="162" width="144" height="76" rx="8"/>
+              <text class="dg-title" x="816" y="192">OpenAlex API</text>
+              <text class="dg-badge" id="api-oa" x="816" y="214">—</text>
+            </g>
+            <g id="dg-api-web">
+              <rect class="dg-node dg-api dg-dim" x="800" y="272" width="144" height="76" rx="8"/>
+              <text class="dg-title" x="816" y="302">自建 + 云端</text>
+              <text class="dg-badge" id="api-web" x="816" y="324">未配置</text>
+            </g>
+
+            <!-- 连线 -->
+            <path id="edge-client" class="dg-edge" d="M192,100 L250,90"
+                  marker-end="url(#arrow)"/>
+            <text class="dg-edge-label" x="196" y="86">stdio</text>
+
+            <path id="edge-core-agg" class="dg-edge" d="M365,128 L365,160"
+                  marker-end="url(#arrow)"/>
+
+            <path id="edge-agg-s2" class="dg-edge" d="M480,180 C520,150 520,110 560,92"
+                  marker-end="url(#arrow)"/>
+            <path id="edge-agg-oa" class="dg-edge" d="M480,200 C520,200 520,200 560,200"
+                  marker-end="url(#arrow)"/>
+            <path id="edge-agg-web" class="dg-edge dg-edge-dim" d="M480,220 C520,250 520,290 560,308"
+                  marker-end="url(#arrow-dim)"/>
+
+            <path id="edge-s2-api" class="dg-edge" d="M760,90 L800,90" marker-end="url(#arrow)"/>
+            <path id="edge-oa-api" class="dg-edge" d="M760,200 L800,200" marker-end="url(#arrow)"/>
+            <path id="edge-web-api" class="dg-edge dg-edge-dim" d="M760,310 L800,310"
+                  marker-end="url(#arrow-dim)"/>
+
+            <path id="edge-agg-cache" class="dg-edge dg-edge-static" d="M365,240 L365,292"/>
+            <path id="edge-webui-cache" class="dg-edge dg-edge-static" d="M192,328 L250,328"/>
+
+            <!-- 图例 -->
+            <g class="dg-legend">
+              <circle class="dg-dot ok" cx="24" cy="404" r="4"/>
+              <text class="dg-sub" x="36" y="408">可用</text>
+              <circle class="dg-dot degraded" cx="96" cy="404" r="4"/>
+              <text class="dg-sub" x="108" y="408">限流/降级</text>
+              <circle class="dg-dot down" cx="196" cy="404" r="4"/>
+              <text class="dg-sub" x="208" y="408">不可用</text>
+              <circle class="dg-dot unconfigured" cx="292" cy="404" r="4"/>
+              <text class="dg-sub" x="304" y="408">未配置</text>
+              <line class="dg-edge" x1="392" y1="404" x2="428" y2="404"/>
+              <text class="dg-sub" x="436" y="408">当前流量路径</text>
+              <line class="dg-edge dg-edge-dim" x1="556" y1="404" x2="592" y2="404"/>
+              <text class="dg-sub" x="600" y="408">备用/未启用</text>
+            </g>
+          </svg>
+        </div>
+        <p class="arch-note">
+          每 10 秒探测一次数据源可用性；主源限流或故障时，聚合层自动切换到备用源。
+          WebUI 为独立进程，通过共享 <code>data/cache.db</code> 读取缓存、日志与配额。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>运行环境与传输</h2>
+        <div class="kv-grid" id="arch-runtime"></div>
+      </div>
+
+      <div class="card">
+        <h2>数据源状态</h2>
+        <table>
+          <thead><tr><th>数据源</th><th>角色</th><th>端点</th><th>状态</th><th>说明</th></tr></thead>
+          <tbody id="arch-providers"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>缓存与网络策略</h2>
+        <div class="kv-grid" id="arch-cache"></div>
+      </div>
+
+      <div class="card">
+        <h2>工具与数据源映射</h2>
+        <table>
+          <thead><tr><th>工具</th><th>数据源</th><th>说明</th></tr></thead>
+          <tbody id="arch-tools"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="/static/app.js?v=__ASSET_VERSION__"></script>
+</body>
+</html>

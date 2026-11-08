@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# 环境与密钥（勿提交）
+.env
+
+# 运行时数据
+data/
+.run/
+*.log
+
+# 系统
+.DS_Store

@@ -1,0 +1,12 @@
+{
+  "paperId": "abc123",
+  "title": "Example Paper on Side Channels",
+  "authors": [{"name": "Alice"}, {"name": "Bob"}],
+  "year": 2024,
+  "venue": "USENIX Security",
+  "externalIds": {"DOI": "10.1234/example"},
+  "abstract": "An abstract.",
+  "citationCount": 42,
+  "url": "https://www.semanticscholar.org/paper/abc123",
+  "openAccessPdf": {"url": "https://example.org/paper.pdf"}
+}

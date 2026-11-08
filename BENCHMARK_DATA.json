@@ -1,0 +1,1523 @@
+{
+ "metrics": {
+  "queries": [
+   "TrustZone NPU inference",
+   "trusted execution environment neural processing unit",
+   "TEE secure AI accelerator inference",
+   "TrustZone on-device machine learning inference",
+   "confidential computing NPU inference",
+   "secure machine learning ARM TrustZone accelerator"
+  ],
+  "A": {
+   "raw": 52,
+   "unique": 52,
+   "doi": 50,
+   "venue": 51,
+   "year": 51,
+   "citations": 52,
+   "abstract": 51,
+   "oa_pdf": 39,
+   "source_url": 52,
+   "retrieved_at": 52,
+   "academic_links": 52,
+   "broad_relevant": 15,
+   "latencies": [
+    4.22,
+    3.83,
+    2.19,
+    4.14,
+    3.97,
+    4.4
+   ],
+   "total_s": 22.76,
+   "avg_s": 3.79,
+   "errors": 5,
+   "error_samples": [
+    "semantic_scholar: 429 rate limited: https://api.semanticscholar.org/graph/v1/paper/search",
+    "semantic_scholar: 429 rate limited: https://api.semanticscholar.org/graph/v1/paper/search",
+    "semantic_scholar: 429 rate limited: https://api.semanticscholar.org/graph/v1/paper/search"
+   ],
+   "fields": 15,
+   "citation_graph": true,
+   "dedup": true,
+   "cache": true
+  },
+  "B": {
+   "raw": 44,
+   "unique": 44,
+   "doi": 0,
+   "venue": 0,
+   "year": 0,
+   "citations": 0,
+   "abstract": 28,
+   "oa_pdf": 0,
+   "source_url": 44,
+   "retrieved_at": 44,
+   "academic_links": 32,
+   "broad_relevant": 13,
+   "latencies": [
+    2.48,
+    1.66,
+    1.44,
+    1.33,
+    3.45,
+    3.59
+   ],
+   "total_s": 13.94,
+   "avg_s": 2.32,
+   "errors": 0,
+   "error_samples": [],
+   "fields": 5,
+   "citation_graph": false,
+   "dedup": false,
+   "cache": false
+  }
+ },
+ "A_papers": [
+  {
+   "title": "ShadowNet: A Secure and Efficient On-device Model Inference System for Convolutional Neural Networks",
+   "authors": [
+    "Zhichuang Sun",
+    "Ruimin Sun",
+    "Changming Liu",
+    "Amrita Roy Chowdhury",
+    "Long Lu",
+    "Somesh Jha"
+   ],
+   "year": 2023,
+   "venue": "IEEE Symposium on Security and Privacy (S&P)",
+   "doi": "10.1109/sp46215.2023.10179382",
+   "abstract": "With the increased usage of AI accelerators on mobile and edge devices, on-device machine learning (ML) is gaining popularity. Thousands of proprietary ML models are being deployed today on billions of untrusted devices. This raises serious security concerns about model privacy. However, protecting model privacy without losing access to the untrusted AI accelerators is a challenging problem. In this paper, we present a novel on-device model inference system, ShadowNet. ShadowNet protects the model privacy with Trusted Execution Environment (TEE) while securely outsourcing the heavy linear layers of the model to the untrusted hardware accelerators. ShadowNet achieves this by transforming the weights of the linear layers before outsourcing them and restoring the results inside the TEE. The non-linear layers are also kept secure inside the TEE. ShadowNet’s design ensures efficient transformation of the weights and the subsequent restoration of the results. We build a ShadowNet prototype based on TensorFlow Lite and evaluate it on five popular CNNs, namely, MobileNet, ResNet-44, MiniVGG, ResNet-404, and YOLOv4-tiny. Our evaluation shows that ShadowNet achieves strong security guarantees with reasonable performance, offering a practical solution for secure on-device model inference.",
+   "citation_count": 59,
+   "url": "https://openalex.org/W4385679786",
+   "pdf_url": "https://arxiv.org/pdf/2011.05905",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4385679786",
+   "source_url": "https://openalex.org/W4385679786",
+   "retrieved_at": "2026-11-06T06:38:09.231628Z"
+  },
+  {
+   "title": "ASGARD: Protecting On-Device Deep Neural Networks with Virtualization-Based Trusted Execution Environments",
+   "authors": [
+    "Myungsuk Moon",
+    "Min-Hee Kim",
+    "Joonkyo Jung",
+    "Dokyung Song"
+   ],
+   "year": 2025,
+   "venue": "Network and Distributed System Security Symposium",
+   "doi": "10.14722/ndss.2025.240449",
+   "abstract": "On-device deep learning, increasingly popular for enhancing user privacy, now poses a serious risk to the privacy of deep neural network (DNN) models.Researchers have proposed to leverage Arm TrustZone's trusted execution environment (TEE) to protect models from attacks originating in the rich execution environment (REE).Existing solutions, however, fall short: (i) those that fully contain DNN inference within a TEE either support inference on CPUs only, or require substantial modifications to closed-source proprietary software for incorporating accelerators; (ii) those that offload part of DNN inference to the REE either leave a portion of DNNs unprotected, or incur large run-time overheads due to frequent model (de)obfuscation and TEE-to-REE exits.We present ASGARD, the first virtualization-based TEE solution designed to protect on-device DNNs on legacy Armv8-A SoCs.Unlike prior work that uses TrustZone-based TEEs for model protection, ASGARD's TEEs remain compatible with existing proprietary software, maintain the trusted computing base (TCB) minimal, and incur near-zero run-time overhead.To this end, ASGARD (i) securely extends the boundaries of an existing TEE to incorporate an SoC-integrated accelerator via secure I/O passthrough, (ii) tightly controls the size of the TCB via our aggressive yet security-preserving platformand application-level TCB debloating techniques, and (iii) mitigates the number of costly TEE-to-REE exits via our exitcoalescing DNN execution planning.We implemented ASGARD on RK3588S, an Armv8.2-A-basedcommodity Android platform equipped with a Rockchip NPU, without modifying Rockchipnor Arm-proprietary software.Our evaluation demonstrates that ASGARD effectively protects on-device DNNs in legacy SoCs with a minimal TCB size and negligible inference latency overhead.",
+   "citation_count": 7,
+   "url": "https://openalex.org/W4408750180",
+   "pdf_url": "https://doi.org/10.14722/ndss.2025.240449",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4408750180",
+   "source_url": "https://openalex.org/W4408750180",
+   "retrieved_at": "2026-11-06T06:38:09.231528Z"
+  },
+  {
+   "title": "Ascend-CC: Confidential Computing on Heterogeneous NPU for Emerging Generative AI Workloads",
+   "authors": [
+    "Aritra Dhar",
+    "Clément Thorens",
+    "Lara Magdalena Lazier",
+    "Lukas Cavigelli"
+   ],
+   "year": 2024,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2407.11888",
+   "abstract": "Cloud workloads have dominated generative AI based on large language models (LLM). Specialized hardware accelerators, such as GPUs, NPUs, and TPUs, play a key role in AI adoption due to their superior performance over general-purpose CPUs. The AI models and the data are often highly sensitive and come from mutually distrusting parties. Existing CPU-based TEEs such as Intel SGX or AMD SEV do not provide sufficient protection. Device-centric TEEs like Nvidia-CC only address tightly coupled CPU-GPU systems with a proprietary solution requiring TEE on the host CPU side. On the other hand, existing academic proposals are tailored toward specific CPU-TEE platforms. To address this gap, we propose Ascend-CC, a confidential computing architecture based on discrete NPU devices that requires no trust in the host system. Ascend-CC provides strong security by ensuring data and model encryption that protects not only the data but also the model parameters and operator binaries. Ascend-CC uses delegation-based memory semantics to ensure isolation from the host software stack, and task attestation provides strong model integrity guarantees. Our Ascend-CC implementation and evaluation with state-of-the-art LLMs such as Llama2 and Llama3 shows that Ascend-CC introduces minimal overhead with no changes in the AI software stack.",
+   "citation_count": 4,
+   "url": "https://openalex.org/W4401657576",
+   "pdf_url": "https://arxiv.org/pdf/2407.11888",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4401657576",
+   "source_url": "https://openalex.org/W4401657576",
+   "retrieved_at": "2026-11-06T06:38:09.231461Z"
+  },
+  {
+   "title": "TZ-LLM: Protecting On-Device Large Language Models with Arm TrustZone",
+   "authors": [
+    "Xunjie Wang",
+    "Jiacheng Shi",
+    "Zihan Zhao",
+    "Yang Yu",
+    "Zhichao Hua",
+    "Jinyu Gu"
+   ],
+   "year": 2026,
+   "venue": "European Conference on Computer Systems",
+   "doi": "10.1145/3767295.3769334",
+   "abstract": "Large Language Models (LLMs) deployed on mobile devices offer benefits like user privacy and reduced network latency, but introduce a significant security risk: the leakage of proprietary models to end users.",
+   "citation_count": 2,
+   "url": "https://openalex.org/W4416364419",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4416364419",
+   "source_url": "https://openalex.org/W4416364419",
+   "retrieved_at": "2026-11-06T06:38:09.231272Z"
+  },
+  {
+   "title": "Cross-Core Inference Offload as an Operating-System Service on Dual-Core Microcontrollers",
+   "authors": [
+    "Dimitrios Kafetzis"
+   ],
+   "year": 2026,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2607.12620",
+   "abstract": "Dual-core MCUs are asymmetric: on NXP's MCXN947, the second Cortex-M33 has no FPU, DSP extension, TrustZone, or MPU. We treat the asymmetry as a design input in the Phase 3 dual-core architecture of SynapticOS, an open-source Zephyr-based runtime: the AI runtime (models, NPU/DSP, scheduler) lives on the capable core, and the application core reaches inference only via a message-based OS service -- a remote system call. The transport is a pair of lock-free single-producer/single-consumer rings in shared SRAM: one writer per index, free-running 32-bit counters, ordering by data-memory barriers alone (the platform has no cross-core atomics). Because ring state is shared, a rebooting application core rejoins unaided. Requests carry priority classes, errors and timeouts propagate to the caller, and tensors stage zero-copy in a shared slot -- a 27 KB frame cannot exist twice in 64 KB of RAM. Measured on the FRDM-MCXN947 (both cores 150 MHz): the application core boots in 1,514 us and completes the handshake in 2,554 us, bit-identical over 11 boots; round trips are 15 us typical / 81 us worst-case (50 us budget); pushes cost 25 cycles; a 1,913-serve two-model soak had zero errors (stub-NPU latencies bracket transport, not silicon). An MPU region on the runtime core guards the application core's RAM (fault-injection verified); protection is one-directional -- the application core has no MPU, and ARMv8-M cannot block privileged reads. Two hardware-revealed defects are reported: releasing the second core into erased flash wedges the whole chip and its debug port (now prevented by a ROM-API blank check), and a Zephyr flash-driver Kconfig silently disarmed the devicetree MPU guard (now programmed at runtime). Firmware is 98.9 KB flash (runtime core) and 32.4 KB (application core, 42.6 of 64 KB RAM); 108 tests in 13 suites pass 100%. Apache 2.0: https://github.com/Dimitrios-Kafetzis/SynapticOS",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7168405324",
+   "pdf_url": "https://arxiv.org/pdf/2607.12620",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7168405324",
+   "source_url": "https://openalex.org/W7168405324",
+   "retrieved_at": "2026-11-06T06:38:09.231426Z"
+  },
+  {
+   "title": "FlexServe: A Fast and Secure LLM Serving System for Mobile Devices with Flexible Resource Isolation",
+   "authors": [
+    "Yinpeng Wu",
+    "Yitong Chen",
+    "Lixiang Wang",
+    "Jinyu Gu",
+    "Zhichao Hua",
+    "Yubin Xia"
+   ],
+   "year": 2026,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2603.09046",
+   "abstract": "Device-side Large Language Models (LLMs) have grown explosively, offering stronger privacy and higher availability than their cloud-side counterparts. During LLM inference, both the model weights and the user data are valuable, and attackers may compromise the OS kernel to steal them. ARM TrustZone is the de facto hardware-based isolation technology on mobile devices, used to protect sensitive applications from a compromised OS. However, protecting LLM inference with TrustZone incurs significant overhead to both the secure inference and the normal aplications, due to two challenges: the inflexible resource isolation and the inefficient secure resource management. To address these challenges, this paper presents FlexServe, a fast and secure LLM inference system for mobile devices. The key idea is to decouple the access permission from the management permission of secure resources, so that the normal-world OS cannot access them but can still manage them as usual. First, FlexServe introduces a Recallable Resource Isolation mechanism to construct Recallable Secure Memory (Flex-Mem) and a Recallable Secure NPU (Flex-NPU). They can only be accessed by the secure world, but can be efficiently allocated and reclaimed by the normal-world OS. Based on them, FlexServe further introduces a FlexServe Framework to run secure LLM inference in the secure world. It works together with the normal-world OS to perform cooperative secure memory management. We implement a prototype of FlexServe and compare it with two TrustZone-based strawman designs. The results show that FlexServe achieves average TTFT speedups of 10.05X over the strawman and 2.44X over an optimized strawman.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7134977377",
+   "pdf_url": "https://arxiv.org/pdf/2603.09046",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7134977377",
+   "source_url": "https://openalex.org/W7134977377",
+   "retrieved_at": "2026-11-06T06:38:09.231495Z"
+  },
+  {
+   "title": "Vision-Environment Co-Perception with Edge Adaptive Intelligence for Pull-up Assessment",
+   "authors": [
+    "Zilong Zhang",
+    "Ying Song",
+    "Yiqiu Pan",
+    "Yansong Li"
+   ],
+   "year": 2026,
+   "venue": "International Conference on Embodied Intelligence and Large Models",
+   "doi": "10.1145/3845562.3845570",
+   "abstract": "This paper presents a vision-environment co-perception system with edge adaptive intelligence for pull-up assessment. We propose an enhanced YOLOv8 network with Task-Aware Gradient Modulation (TAGM) for multi-task learning, multi-scale illumination compensation combining CLAHE and adaptive shadow detection, and limb kinematic analysis with physically derived thresholds. A multi-target tracking framework with DeepSORT and five-step hierarchical re-association distinguishes the examinee from two protection personnel. A temperature-aware adaptive inference framework on Huawei Ascend/Kirin NPU achieves 28.5 FPS at 3.5W with 48-hour battery life. SM4 encryption and TrustZone five-phase key management ensure defense-grade security. Experiments demonstrate 97.8% mAP under challenging outdoor conditions.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7223287963",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3845562.3845570?download=true",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7223287963",
+   "source_url": "https://openalex.org/W7223287963",
+   "retrieved_at": "2026-11-06T06:38:09.231559Z"
+  },
+  {
+   "title": "On-Device Inference versus Wireless Streaming: Energy-Efficient Multi-Modal Deep Learning for Wearable Cardiovascular Patches",
+   "authors": [
+    "Mustafa Fuad Rifet Ibrahim",
+    "Tunç Alkanat",
+    "Felix Manthey",
+    "Maurice Meijer",
+    "Alexander Schlaefer",
+    "Peer Stelldinger"
+   ],
+   "year": 2025,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2510.18668",
+   "abstract": "Wearable cardiovascular sensor patches promise continuous, unobtrusive monitoring, but their tight energy, memory, and compute budgets make it unclear whether physiological signals should be analyzed on the device or streamed to the cloud for processing. We study this inference-versus-transmission trade-off for a resource-constrained patch that records synchronized electrocardiogram (ECG) and phonocardiogram (PCG) signals. We propose an end-to-end, multi-modal convolutional neural network (CNN) with early fusion that classifies the two modalities directly on the device, without hand-crafted features. Trained and validated on the PhysioNet/Computing in Cardiology Challenge 2016 dataset, the floating-point model attains an accuracy of 0.975, which is competitive with the best reported results. At the same time, it reduces the parameter count and computational cost by approximately three orders of magnitude. We deploy an 8-bit integer version of the model on a microcontroller with an integrated neural processing unit (NPU) and measure its inference energy. We also benchmark the energy required for Bluetooth Low Energy (BLE) communication on a representative evaluation kit across a range of payload sizes. NPU inference consumes approximately one-seventh of the energy required for CPU inference. For realistic per-second payloads, local inference is also several times more energy efficient than continuous raw-data streaming. These results show that on-device intelligence, rather than constant transmission, is the more energy-efficient basis for always-on wearable cardiovascular monitoring at the edge.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W4416056887",
+   "pdf_url": "https://arxiv.org/pdf/2510.18668",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4416056887",
+   "source_url": "https://openalex.org/W4416056887",
+   "retrieved_at": "2026-11-06T06:38:09.231669Z"
+  },
+  {
+   "title": "Enabling Rack-scale Confidential Computing using Heterogeneous Trusted Execution Environment",
+   "authors": [
+    "Jianping Zhu",
+    "Rui Hou",
+    "Xiaofeng Wang",
+    "Wenhao Wang",
+    "Jiangfeng Cao",
+    "Boyan Zhao",
+    "Zhongpu Wang",
+    "Yuhui Zhang",
+    "Jiameng Ying",
+    "Lixin Zhang",
+    "Dan Meng"
+   ],
+   "year": 2020,
+   "venue": "IEEE Symposium on Security and Privacy (S&P)",
+   "doi": "10.1109/sp40000.2020.00054",
+   "abstract": "With its huge real-world demands, large-scale confidential computing still cannot be supported by today's Trusted Execution Environment (TEE), due to the lack of scalable and effective protection of high-throughput accelerators like GPUs, FPGAs, and TPUs etc. Although attempts have been made recently to extend the CPU-like enclave to GPUs, these solutions require change to the CPU or GPU chips, may introduce new security risks due to the side-channel leaks in CPU-GPU communication and are still under the resource constraint of today's CPU TEE.To address these problems, we present the first Heterogeneous TEE design that can truly support large-scale compute or data intensive (CDI) computing, without any chip-level change. Our approach, called HETEE, is a device for centralized management of all computing units (e.g., GPUs and other accelerators) of a server rack. It is uniquely designed to work with today's data centres and clouds, leveraging modern resource pooling technologies to dynamically compartmentalize computing tasks, and enforce strong isolation and reduce TCB through hardware support. More specifically, HETEE utilizes the PCIe ExpressFabric to allocate its accelerators to the server node on the same rack for a non-sensitive CDI task, and move them back into a secure enclave in response to the demand for confidential computing. Our design runs a thin TCB stack for security management on a security controller (SC), while leaving a large set of software (e.g., AI runtime, GPU driver, etc.) to the integrated microservers that operate enclaves. An enclaves is physically isolated from others through hardware and verified by the SC at its inception. Its microserver and computing units are restored to a secure state upon termination.We implemented HETEE on a real hardware system, and evaluated it with popular neural network inference and training tasks. Our evaluations show that HETEE can easily support the CDI tasks on the real-world scale and incurred a maximal throughput overhead of 2.17% for inference and 0.95% for training on ResNet152.",
+   "citation_count": 88,
+   "url": "https://openalex.org/W3015584356",
+   "pdf_url": "https://ieeexplore.ieee.org/ielx7/9144328/9152199/09152787.pdf",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3015584356",
+   "source_url": "https://openalex.org/W3015584356",
+   "retrieved_at": "2026-11-06T06:38:13.046100Z"
+  },
+  {
+   "title": "MeetGo: A Trusted Execution Environment for Remote Applications on FPGA",
+   "authors": [
+    "Hyunyoung Oh",
+    "Kevin Nam",
+    "Seongil Jeon",
+    "Yeongpil Cho",
+    "Yunheung Paek"
+   ],
+   "year": 2021,
+   "venue": "IEEE Access",
+   "doi": "10.1109/access.2021.3069223",
+   "abstract": "Remote computing has emerged as a trendy computing model that enables users to process an immense number of computations efficiently on the remote server where the necessary data and high-performance computing power are provisioned. Unfortunately, despite such an advantage, this computing model suffers from insider threats that are committed by adversarial administrators of remote servers who attempt to steal or corrupt users' private data. These security threats are somewhat innate to remote computing in that there is no means to control administrators' unlimited data access. In this paper, we present our novel hardware-centric solution, called MeetGo, to address the intrinsic threats to remote computing. MeetGo is a field-programmable gate array (FPGA)-based trusted execution environment (TEE) that aims to operate independently of the host system architecture. To exhibit the ability and effectiveness of MeetGo as a TEE ensuring secure remote computing, we have built two concrete applications: cryptocurrency wallet and GPGPU. MeetGo provides a trust anchor for these applications that enable their users to trade cryptocurrency or to run a GPGPU program server on a remote server while staying safe from threats by insiders. Our experimental results clearly demonstrate that MeetGo incurs only a negligible performance overhead to the applications.",
+   "citation_count": 46,
+   "url": "https://openalex.org/W3148171432",
+   "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09388667.pdf",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3148171432",
+   "source_url": "https://openalex.org/W3148171432",
+   "retrieved_at": "2026-11-06T06:38:13.046021Z"
+  },
+  {
+   "title": "A Survey of Secure Computation Using Trusted Execution Environments",
+   "authors": [
+    "Xiaoguo Li",
+    "Bowen Zhao",
+    "Guomin Yang",
+    "Tao Xiang",
+    "Jian Weng",
+    "Robert Huijie Deng"
+   ],
+   "year": 2023,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2302.12150",
+   "abstract": "As an essential technology underpinning trusted computing, the trusted execution environment (TEE) allows one to launch computation tasks on both on- and off-premises data while assuring confidentiality and integrity. This article provides a systematic review and comparison of TEE-based secure computation protocols. We first propose a taxonomy that classifies secure computation protocols into three major categories, namely secure outsourced computation, secure distributed computation and secure multi-party computation. To enable a fair comparison of these protocols, we also present comprehensive assessment criteria with respect to four aspects: setting, methodology, security and performance. Based on these criteria, we review, discuss and compare the state-of-the-art TEE-based secure computation protocols for both general-purpose computation functions and special-purpose ones, such as privacy-preserving machine learning and encrypted database queries. To the best of our knowledge, this article is the first survey to review TEE-based secure computation protocols and the comprehensive comparison can serve as a guideline for selecting suitable protocols for deployment in practice. Finally, we also discuss several future research directions and challenges.",
+   "citation_count": 24,
+   "url": "https://openalex.org/W4321855041",
+   "pdf_url": "https://arxiv.org/pdf/2302.12150",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4321855041",
+   "source_url": "https://openalex.org/W4321855041",
+   "retrieved_at": "2026-11-06T06:38:13.046231Z"
+  },
+  {
+   "title": "Using Trusted Execution Environments for Secure Stream Processing of Medical Data",
+   "authors": [
+    "Carlos Segarra",
+    "Ricard Delgado-Gonzalo",
+    "Mathieu Lemay",
+    "Pierre-Louis Aublin",
+    "Peter R. Pietzuch",
+    "Valerio Schiavoni"
+   ],
+   "year": 2019,
+   "venue": "Lecture notes in computer science",
+   "doi": "10.1007/978-3-030-22496-7_6",
+   "abstract": null,
+   "citation_count": 18,
+   "url": "https://openalex.org/W2948509220",
+   "pdf_url": "https://arxiv.org/pdf/1906.07072",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W2948509220",
+   "source_url": "https://openalex.org/W2948509220",
+   "retrieved_at": "2026-11-06T06:38:13.046060Z"
+  },
+  {
+   "title": "Trusted Deep Neural Execution—A Survey",
+   "authors": [
+    "Mohammad Fakhruddin Babar",
+    "Monowar Hasan"
+   ],
+   "year": 2023,
+   "venue": "IEEE Access",
+   "doi": "10.1109/access.2023.3274190",
+   "abstract": "The growing use of deep neural networks (DNNs) in various applications has raised concerns about the security and privacy of model parameters and runtime execution. To address these concerns, researchers have proposed using trusted execution environments (TEEs) to build trustworthy neural network execution. This paper comprehensively surveys the literature on trusted neural networks, viz., answering how to efficiently execute neural models inside trusted enclaves. We review the various TEE architectures and techniques employed to achieve secure neural network execution and provide a classification of existing work. Additionally, we discuss the challenges and present a few open issues. We intend that this review will assist researchers and practitioners in understanding the state-of-the-art and identifying research problems.",
+   "citation_count": 10,
+   "url": "https://openalex.org/W4381609782",
+   "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/10005208/10121428.pdf",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4381609782",
+   "source_url": "https://openalex.org/W4381609782",
+   "retrieved_at": "2026-11-06T06:38:13.045920Z"
+  },
+  {
+   "title": "Faulty Point Unit: ABI Poisoning Attacks on Trusted Execution Environments",
+   "authors": [
+    "Fritz Alder",
+    "Jo Van Bulck",
+    "Jesse Spielman",
+    "David Oswald",
+    "Frank Piessens"
+   ],
+   "year": 2021,
+   "venue": "Digital Threats Research and Practice",
+   "doi": "10.1145/3491264",
+   "abstract": "This article analyzes a previously overlooked attack surface that allows unprivileged adversaries to impact floating-point computations in enclaves through the Application Binary Interface (ABI). In a comprehensive study across 7 industry-standard and research enclave shielding runtimes for Intel Software Guard Extensions (SGX), we show that control and state registers of the x87 Floating-Point Unit (FPU) and Intel Streaming SIMD Extensions are not always properly sanitized on enclave entry. We furthermore show that this attack goes beyond the x86 architecture and can also affect RISC-V enclaves. Focusing on SGX, we abuse the adversary’s control over precision and rounding modes as an ABI fault injection primitive to corrupt enclaved floating-point operations. Our analysis reveals that this is especially relevant for applications that use the older x87 FPU, which is still under certain conditions used by modern compilers. We exemplify the potential impact of ABI quality-degradation attacks for enclaved machine learning and for the SPEC benchmarks. We then explore the impact on confidentiality, showing that control over exception masks can be abused as a controlled channel to recover enclaved multiplication operands. Our findings, affecting 5 of 7 studied SGX runtimes and one RISC-V runtime, demonstrate the challenges of implementing high-assurance trusted execution across computing architectures.",
+   "citation_count": 4,
+   "url": "https://openalex.org/W3206102476",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3491264",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3206102476",
+   "source_url": "https://openalex.org/W3206102476",
+   "retrieved_at": "2026-11-06T06:38:13.046135Z"
+  },
+  {
+   "title": "Verifiable Deep Learning Inference on Heterogeneous Edge Devices With Trusted Execution Environment",
+   "authors": [
+    "Longlong Liao",
+    "Yuqiang Zheng",
+    "Hong Lu",
+    "Xinqi Liu",
+    "Shuguang Chen",
+    "Yuanlong Yu"
+   ],
+   "year": 2024,
+   "venue": "IEEE Sensors Journal",
+   "doi": "10.1109/jsen.2024.3426533",
+   "abstract": "Deep learning inference on edge devices is susceptible to security threats, particularly fault injection attacks (FIAs), which are easily executed and pose a significant risk to the inference. These attacks could potentially lead to alterations to the memory of the edge device or errors in the execution of instructions. Specifically, time-intensive convolution computation is considerably vulnerable in deep learning inference at the edge. To detect and defend attacks against deep learning inference on heterogeneous edge devices, we propose an efficient hardware-based solution for verifiable model inference named DarkneTV. It leverages an asynchronous mechanism to conduct hash checking of convolution weights and verification of convolution computations within the trusted execution environment (TEE) of the central processing unit (CPU) when the integrated graphics processing unit (GPU) runs model inference. It protects the integrity of convolution weights and the correctness of inference results, and effectively detects abnormal weight modifications and incorrect inference results regarding neural operators. Extensive experimental results show that DarkneTV identifies tiny FIAs against convolution weights and computation with over 99.03% accuracy but less extra time overhead. The asynchronous mechanism significantly improves the performance of verifiable inference. Typically, the speedups of the GPU-accelerated verifiable inference on the Hikey 960 achieve$8.50\\times $–$11.31\\times $compared with the CPU-only mode.",
+   "citation_count": 1,
+   "url": "https://openalex.org/W4400726906",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4400726906",
+   "source_url": "https://openalex.org/W4400726906",
+   "retrieved_at": "2026-11-06T06:38:13.046168Z"
+  },
+  {
+   "title": "TEESlice: slicing DNN models for secure and efficient deployment",
+   "authors": [
+    "Ziqi Zhang",
+    "Lucien K. L. Ng",
+    "Bingyan Liu",
+    "Yifeng Cai",
+    "Ding Li",
+    "Yao Guo",
+    "Xiangqun Chen"
+   ],
+   "year": 2022,
+   "venue": null,
+   "doi": "10.1145/3536168.3543299",
+   "abstract": "Providing machine learning services is becoming profit business for IT companies. It is estimated that the AI-related business will bring trillions of dollars to the global economy. When selling machine learning services, companies should consider two important aspects: the security of the DNN model and the inference latency. The DNN models are expensive to train and represent precious intellectual property. The inference latency is important because modern DNN models are usually deployed to time-sensitive tasks and the inference latency affects the user's experience. Existing solutions cannot achieve a good balance between these two factors. To solve this problem, we propose TEESlice that provides a strong security guarantee and low service latency at the same time. TEESlice utilizes two kinds of specialized hardware: Trusted Execution Environments (TEE) and existing AI accelerators. When the company wants to deploy a private DNN model on the user's device, TEESlice can be used to extract the private information into model slices. The slices are attached to a public privacy-excluded backbone to form a hybrid model that has similar performance to the original model. When deploying the hybrid model, the lightweight privacy-related slice is secured by the TEE and the public backbone is put on the AI accelerators. The TEE provides a strong security guarantee on the model privacy and the accelerators reduce the computation latency of the heavy model backbone. Experimental results show that TEESlice can achieve more than 10x throughput promotion with the same level of strong security guarantee as putting the whole model inside the TEE. If the model provider wants to further verify the correctness of the accelerator's computation, TEESlice can still achieve 3-4x performance improvement.",
+   "citation_count": 14,
+   "url": "https://openalex.org/W4285490414",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4285490414",
+   "source_url": "https://openalex.org/W4285490414",
+   "retrieved_at": "2026-11-06T06:38:16.778886Z"
+  },
+  {
+   "title": "TensorShield: Safeguarding On-Device Inference by Shielding Critical DNN Tensors with TEE",
+   "authors": [
+    "Tong Sun",
+    "Bo-Wen Jiang",
+    "Hailong Lin",
+    "Bo-Rui Li",
+    "Yixiao Teng",
+    "Yi Gao",
+    "Wei Dong"
+   ],
+   "year": 2025,
+   "venue": "Conference on Computer and Communications Security",
+   "doi": "10.1145/3719027.3744798",
+   "abstract": "To safeguard user data privacy, on-device inference has emerged as a prominent paradigm on mobile and Internet of Things (IoT) devices. This paradigm involves deploying a model provided by a third party on local devices to perform inference tasks. However, it exposes the private model to two primary security threats: model stealing (MS) and membership inference attacks (MIA). To mitigate these risks, existing wisdom deploys models within Trusted Execution Environments (TEEs), which is a secure isolated execution space. Nonetheless, the constrained secure memory capacity in TEEs makes it challenging to achieve full model security with low inference latency. This paper fills the gap with TensorShield, the first efficient on-device inference work that shields partial tensors of the model while still fully defending against MS and MIA. The key enabling techniques in TensorShield include: (i) a novel eXplainable AI (XAI) technique exploits the model's attention transition to assess critical tensors and shields them in TEE to achieve secure inference, and (ii) two meticulous designs with critical feature identification and latency-aware placement to accelerate inference while maintaining security. Extensive evaluations show that TensorShield delivers almost the same security protection as shielding the entire model inside TEE, while being up to 25.35× (avg. 5.85×) faster than the state-of-the-art work, without accuracy loss.",
+   "citation_count": 12,
+   "url": "https://www.semanticscholar.org/paper/57be40e5b844e37895cadcc5f9b729ecdc59b69d",
+   "pdf_url": "https://arxiv.org/pdf/2505.22735",
+   "source": "semantic_scholar",
+   "source_id": "57be40e5b844e37895cadcc5f9b729ecdc59b69d",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/57be40e5b844e37895cadcc5f9b729ecdc59b69d",
+   "retrieved_at": "2026-11-06T06:38:18.006678Z"
+  },
+  {
+   "title": "SESAME: Software defined Enclaves to Secure Inference Accelerators with Multi-tenant Execution",
+   "authors": [
+    "Sarbartha Banerjee",
+    "Prakash Ramrakhyani",
+    "Shijia Wei",
+    "Mohit Tiwari"
+   ],
+   "year": 2020,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2007.06751",
+   "abstract": "Hardware-enclaves that target complex CPU designs compromise both security and performance. Programs have little control over micro-architecture, which leads to side-channel leaks, and then have to be transformed to have worst-case control- and data-flow behaviors and thus incur considerable slowdown. We propose to address these security and performance problems by bringing enclaves into the realm of accelerator-rich architectures. The key idea is to construct software-defined enclaves (SDEs) where the protections and slowdown are tied to an application-defined threat model and tuned by a compiler for the accelerator's specific domain. This vertically integrated approach requires new hardware data-structures to partition, clear, and shape the utilization of hardware resources; and a compiler that instantiates and schedules these data-structures to create multi-tenant enclaves on accelerators. We demonstrate our ideas with a comprehensive prototype -- Sesame -- that includes modifications to compiler, ISA, and microarchitecture to a decoupled access execute (DAE) accelerator framework for deep learning models. Our security evaluation shows that classifiers that could distinguish different layers in VGG, ResNet, and AlexNet, fail to do so when run using Sesame. Our synthesizable hardware prototype (on a Xilinx Pynq board) demonstrates how the compiler and micro-architecture enables threat-model-specific trade-offs in code size increase ranging from 3-7 $\\%$ and run-time performance overhead for specific defenses ranging from 3.96$\\%$ to 34.87$\\%$ (across confidential inputs and models and single vs. multi-tenant systems).",
+   "citation_count": 7,
+   "url": "https://openalex.org/W3043109666",
+   "pdf_url": "https://arxiv.org/pdf/2007.06751",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3043109666",
+   "source_url": "https://openalex.org/W3043109666",
+   "retrieved_at": "2026-11-06T06:38:16.779004Z"
+  },
+  {
+   "title": "A Lightweight PUF-Based Weights Obfuscation Technique for Secure In-Memory AI Inference",
+   "authors": [
+    "Luca Parrini",
+    "Anirban Kar",
+    "Benjamin Hettwer",
+    "T. Soliman",
+    "Y. Chauhan",
+    "Hussam Amrouch",
+    "Norbert Wehn"
+   ],
+   "year": 2025,
+   "venue": "IEEE Transactions on Circuits and Systems Part 1: Regular Papers",
+   "doi": "10.1109/TCSI.2025.3552902",
+   "abstract": "In-Memory Computing (IMC) has introduced a novel computational approach that substantially improves emerging embedded AI accelerators’ latency and power consumption efficiency. Despite the numerous advantages, IMC architectures also introduce new security vulnerabilities that may compromise the confidentiality of the deployed Neural Network (NN) algorithms. In this work, following an analysis of the potential threats, we present a novel lightweight security countermeasure for IMC accelerators. This methodology can be employed to de-obfuscate the pre-trained weights of NN architectures whose bits’ significance has been reordered prior to the deployment phase onto the IMC crossbar. The proposed solution is based on the coordinated action of a Ferroelectric Field-Effect Transistor (FeFET) based Physical Unclonable Function (PUF) design and shifting registers. These components perform custom arithmetic shift operations on the values calculated by the IMC device at runtime to obtain a coherent inference computation. Furthermore, a design-space exploration method is proposed to investigate the trade-off between area overhead and the level of security provided by the implementation. The results show that with less than 3% of area overhead our design is robust against all the tested attack strategies.",
+   "citation_count": 6,
+   "url": "https://www.semanticscholar.org/paper/65938d5a8d2c742d84ecb89bda8666e90c00e527",
+   "pdf_url": "",
+   "source": "semantic_scholar",
+   "source_id": "65938d5a8d2c742d84ecb89bda8666e90c00e527",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/65938d5a8d2c742d84ecb89bda8666e90c00e527",
+   "retrieved_at": "2026-11-06T06:38:18.007161Z"
+  },
+  {
+   "title": "An FPGA-Based Secure and Privacy-Aware RISC-V SoC with a CNN Accelerator for Edge AI",
+   "authors": [
+    "Priyanshu Tyagi",
+    "Rhythm Patel",
+    "Sparsh Mittal",
+    "Rekha Singhal"
+   ],
+   "year": 2026,
+   "venue": "International Conference on VLSI Design",
+   "doi": "10.1109/VLSID68508.2026.00016",
+   "abstract": "We propose a privacy-aware RISC-V SoC for edge inference, integrating a pipelined RV32IMC CPU, a quantized FPGA-based CNN accelerator, and a lightweight hardware security module. The accelerator employs parallel 8-bit MAC and max-pooling units. The design also features inter-layer pipelining in addition to intra-layer parallelism. This allows partial feature maps to be sent to the next layers without waiting for full completion. This approach significantly cuts down on inference latency. Moreover, we enforce security through custom CNN instructions embedding challenge-response authentication, while a noise injection unit ensures output privacy. Implemented on an Xilinx Zynq-7000 FPGA, the accelerator achieves inference latencies of 0.25 ms (MNIST) and 15.93 ms (CIFAR-10), delivering more than $10 \\times$ speedup over the sequential baselines. The system delivers peak throughput of 10.56 GOPS and 2.48 GOPS, with energy efficiency reaching $60.3 \\text{TOPS} / \\mathrm{W}$ and $10.3 \\text{TOPS} / \\mathrm{W}$ for MNIST and CIFAR-10, respectively. The results demonstrate the viability of our work for secure edge AI workloads. The code is available at https://shorturl.at/hb5NU.",
+   "citation_count": 2,
+   "url": "https://www.semanticscholar.org/paper/e391cf6e0fabb9e65cc20a7d558efe243b909d1d",
+   "pdf_url": "",
+   "source": "semantic_scholar",
+   "source_id": "e391cf6e0fabb9e65cc20a7d558efe243b909d1d",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/e391cf6e0fabb9e65cc20a7d558efe243b909d1d",
+   "retrieved_at": "2026-11-06T06:38:18.006842Z"
+  },
+  {
+   "title": "Privacy preserving layer partitioning for Deep Neural Network models",
+   "authors": [
+    "K. Rajasekar",
+    "Randolph Loh",
+    "K. Fok",
+    "V. Thing"
+   ],
+   "year": 2024,
+   "venue": "Conference on Algebraic Informatics",
+   "doi": "10.1109/CAI59869.2024.00202",
+   "abstract": "MLaaS (Machine Learning as a Service) has become popular in the cloud computing domain, allowing users to leverage cloud resources for running private inference of ML models on their data. However, ensuring user input privacy and secure inference execution is essential. One of the approaches to protect data privacy and integrity is to use Trusted Execution Environments (TEEs) by enabling execution of programs in secure hardware enclave. Using TEEs can introduce significant performance overhead due to the additional layers of encryption, decryption, security and integrity checks. This can lead to slower inference times compared to running on unprotected hardware. In our work, we enhance the runtime performance of ML models by introducing layer partitioning technique and offloading computations to GPU. The technique comprises two distinct partitions: one executed within the TEE, and the other carried out using a GPU accelerator. Layer partitioning exposes intermediate feature maps in the clear which can lead to reconstruction attacks to recover the input. We conduct experiments to demonstrate the effectiveness of our approach in protecting against input reconstruction attacks developed using trained conditional Generative Adversarial Network(c-GAN). The evaluation is performed on widely used models such as VGG-16, ResNet-50, and EfficientNetB0, using two datasets: ImageNet for Image classification and TON IoT dataset for cybersecurity attack detection.",
+   "citation_count": 1,
+   "url": "https://www.semanticscholar.org/paper/be70236b2ea8691e55bd82e80259e08c84965a22",
+   "pdf_url": "https://arxiv.org/pdf/2404.07437",
+   "source": "semantic_scholar",
+   "source_id": "be70236b2ea8691e55bd82e80259e08c84965a22",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/be70236b2ea8691e55bd82e80259e08c84965a22",
+   "retrieved_at": "2026-11-06T06:38:18.006286Z"
+  },
+  {
+   "title": "Bifrost: Hybrid TEE-FHE Inference for Privacy-Preserving Transformer and LLM Serving",
+   "authors": [
+    "Chenghao Chen",
+    "Kailun Qin",
+    "Xiaolin Zhang",
+    "Chi Zhang",
+    "Da-Wu Gu"
+   ],
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2606.17421",
+   "abstract": "Cloud-hosted transformer and large language model (LLM) inference creates a direct confidentiality problem: user prompts may contain sensitive code, business data, personal information, or regulated documents, yet remote serving exposes intermediate state to the cloud software stack and accelerator runtime. Fully homomorphic encryption (FHE) keeps accelerator-side execution ciphertext-only, but end-to-end LLM inference remains expensive because linear layers are interleaved with non-linear, cache-state, and refresh-sensitive operators. CPU trusted execution environments (TEEs) can execute those operators natively, but a CPU TEE alone does not define how an untrusted accelerator should participate. We present Bifrost, a hybrid TEE-FHE serving architecture in which secrets are provisioned only to an attested CPU TEE, while the accelerator, device memory, driver/runtime stack, and host software remain outside the trusted computing base. Bifrost uses FHE as a secure delegation mechanism for projection and feed-forward linear layers on accelerator-backed CKKS, while non-linear operators, attention-side control logic, KV-state transitions, and decrypt-then-encrypt refresh execute inside the CPU TEE. Bifrost+ further applies a prefill/decode split: prompt-side KV state is built inside the CPU TEE, and only decode-side state enters the hybrid ciphertext path. In an estimator-style comparison matching Euston's methodology, Bifrost reduces projected latency by 9.25x on GPT-2 (1.5B) and 9.91x on LLaMA 3 (8B). In direct CKKS/FHE deployments, Bifrost+ reduces TTFT by 14.6-45.8x on GPT-2 (124M) and 15.3-53.4x on Qwen3 (0.6B). The systems lesson is selective encrypted execution: use FHE only where ciphertext-only accelerator delegation is required, and keep non-linear, refresh, and prompt-side work inside the CPU TEE.",
+   "citation_count": 0,
+   "url": "https://www.semanticscholar.org/paper/492932773fb1a6a2174e9c3b0838a14665906bd7",
+   "pdf_url": "",
+   "source": "semantic_scholar",
+   "source_id": "492932773fb1a6a2174e9c3b0838a14665906bd7",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/492932773fb1a6a2174e9c3b0838a14665906bd7",
+   "retrieved_at": "2026-11-06T06:38:18.006030Z"
+  },
+  {
+   "title": "Spyre-Accelerated Retrieval-Augmented Generation on IBM LinuxONE: A Cloud-Native Architecture for Secure, High-Throughput Enterprise AI Inference",
+   "authors": [
+    "Sandeep Bokkasam",
+    "D. Pankaj"
+   ],
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2608.21393",
+   "abstract": "Running large language models inside enterprise environments has always bumped up against a practical wall: the data lives in one place, the AI horsepower sits somewhere else, and moving sensitive records between the two creates real headaches around latency, security, and regulatory exposure. IBM's Spyre accelerator PCIe inference card built for LinuxONE and the broader IBM Z family changes that equation. In this paper we lay out a six-subsystem RAG architecture that runs entirely on IBM LinuxONE, using Spyre for generative inference, the Telum II on-chip accelerator for lightweight classification tasks, and Red Hat OpenShift for container orchestration. Every piece of the pipeline from query intake through vector retrieval, prompt assembly, LLM inference, compliance filtering, and response delivery stays within a single LinuxONE system, so sensitive data never has to leave the hardware perimeter. We walk through the design choices behind each subsystem, dig into the Spyre compilation and serving stack, explain how LinuxONE's Secure Execution technology extends confidential-computing guarantees to AI workloads, and benchmark the architecture against cloud-GPU and on-premises alternatives. Early analysis points to end-to-end RAG latencies under two seconds and up to a 20x reduction compared to off-platform inference, all while keeping the strong encryption and auditability posture that regulated industries actually need.",
+   "citation_count": 0,
+   "url": "https://www.semanticscholar.org/paper/e8cd3b0f7f9ea669c368d0deda08f994fcb83ac6",
+   "pdf_url": "",
+   "source": "semantic_scholar",
+   "source_id": "e8cd3b0f7f9ea669c368d0deda08f994fcb83ac6",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/e8cd3b0f7f9ea669c368d0deda08f994fcb83ac6",
+   "retrieved_at": "2026-11-06T06:38:18.006998Z"
+  },
+  {
+   "title": "SoK: Analysis of Accelerator TEE Designs",
+   "authors": [
+    "Chenxu Wang",
+    "Junjie Huang",
+    "Yujun Liang",
+    "Xuanyao Peng",
+    "Yuqun Zhang",
+    "Fengwei Zhang",
+    "Jiannong Cao",
+    "Hang Lü",
+    "Rui Hou",
+    "Shoumeng Yan",
+    "Tao Wei",
+    "Zhengyu He"
+   ],
+   "year": 2026,
+   "venue": "Network and Distributed System Security Symposium",
+   "doi": "10.14722/ndss.2026.241424",
+   "abstract": "Accelerator trusted execution environment (TEE) is a popular technique that provides strong confidentiality, integrity, and isolation protection on sensitive data/code in accelerators.However, most studies are designed for a specific CPU or accelerator and thus lack generalizability.Recent TEE surveys partially summarize the threats and protections of accelerator computing, while they have yet to provide a guide to building an accelerator TEE and compare the pros and cons of their security solutions.In this paper, we provide a holistic analysis of accelerator TEEs over the years.We conclude a typical framework of building an accelerator TEE and summarize the widely-used attack vectors, ranging from software to physical attacks.Furthermore, we provide a systematization of accelerator TEE's three major security mechanisms: (1) access control, (2) memory encryption/decryption, and (3) attestation.For each aspect, we compare varied security solutions in existing studies and conclude their insights.Lastly, we analyze the factors that influence the TEE deployment on real-world platforms, especially on the trusted computing base (TCB) and compatibility issues.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7161002620",
+   "pdf_url": "https://doi.org/10.14722/ndss.2026.241424",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7161002620",
+   "source_url": "https://openalex.org/W7161002620",
+   "retrieved_at": "2026-11-06T06:38:16.778763Z"
+  },
+  {
+   "title": "Confidential Computing: Hardware-Enforced Enclaves (TEEs) in Multi-Tenant Cloud and AI Workloads: Architectural Foundations, Attestation, and Performance Bounds",
+   "authors": [
+    "Vijay Kumar Saini",
+    "Vishal Bishnoi",
+    "Vishal Shrivastava",
+    "Akhil Pandey"
+   ],
+   "year": 2026,
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "doi": "10.5281/zenodo.23391105",
+   "abstract": "Abstract—Modern enterprise computing relies predominantly on multi-tenant public cloud infrastructures and outsourced AI model accelerators. While data-at-rest is robustly protected via cryptographic storage encryption (AES-XTS-256) and data-in-transit is secured via Transport Layer Security (TLS 1.3), data-in-use remains vulnerable in volatile memory (DRAM, caches, register files). Root-privileged cloud hypervisors, malicious cloud service provider (CSP) insiders, and physical memory interposers can snoop plain-text secrets, proprietary AI weights, and private customer telemetry. Confidential Computing establishes an emerging architectural paradigm that secures data-in-use through hardware-enforced Trusted Execution Environments (TEEs). By executing workloads within cryptographically isolated enclaves governed by hardware memory encryption engines, TEEs remove the cloud host OS, hypervisor, and system firmware from the Trusted Computing Base (TCB). However, deploying complex enterprise microservices and distributed deep neural network training within hardware enclaves introduces critical challenges: memory encryption and integrity verification latency, inter-enclave memory capacity constraints, PCIe-bus side-channel vulnerabilities, and complex remote attestation handshakes. This paper delivers an exhaustive, mathematically formal technical investigation and empirical architectural evaluation of hardware-enforced TEEs across contemporary multi-tenant cloud and AI workloads. We formalize memory encryption mechanics via AES-XTS and Merkle tree integrity verification, analyze remote attestation protocols using asymmetric hardware roots of trust, and evaluate major enterprise TEE architectures—including Intel TDX, AMD SEV-SNP, ARM CCA, and NVIDIA H100 Confidential GPUs. Furthermore, we construct an enterprise multi-node testbed benchmarking secure enclave virtualization against unencrypted baselines across confidential LLM inference (Llama-3-70B), high-throughput database operations, and multi-party federated analytics. Our findings demonstrate that hardware-accelerated memory encryption induces an acceptable 3.8% to 6.2% computational latency overhead on standard workloads, while PCIe encryption for confidential GPUs introduces up to an 11.4% throughput reduction during high-bandwidth tensor parallel communication. Finally, we formulate open challenges in post-quantum remote attestation, architectural side-channel mitigation, and composable heterogeneous multi-TEE fabrics.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7222152758",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7222152758",
+   "source_url": "https://openalex.org/W7222152758",
+   "retrieved_at": "2026-11-06T06:38:16.779215Z"
+  },
+  {
+   "title": "Bridging HDL Bits and Caffe: An Educational Path to AI Accelerator Design",
+   "authors": [
+    "M. Shanker",
+    "Tee-Hui Teo",
+    "Harsh Agarwal",
+    "Mostafa Elsharkawy"
+   ],
+   "year": 2025,
+   "venue": "SHS Web of Conferences",
+   "doi": "10.1051/shsconf/202522301004",
+   "abstract": "An integrated educational pipeline is presented that bridges hardware description language (HDL) exercises with the Caffe deep learning framework, enabling progression from Verilog fundamentals to the deployment of convolutional neural network accelerators on field-programmable gate array (FPGAs). Parameterized, pipelined Verilog modules for convolution, pooling, ReLU activation, and fully connected layers are developed and verified using fixed test vectors. Meanwhile, a LeNet-5 model is defined and trained in Google Colab by using an AccDNN enabled Caffe build. Trained weights are exported, quantized to eight-bit fixed point by using Ristretto, and loaded into Verilog testbenches. A Python based co-simulation harness is provided to automate parameter extraction, regression testing, and bitaccurate comparison of outputs for hundreds of MNIST samples. The entire design is synthesized on an Artix-7 FPGA, achieving 25% LUT utilization, 50% DSP utilization, and 30% block RAM utilization at 100 MHz. An end-to-end inference latency of 0.156 ms is reported, corresponding to a 6,400 images per second throughput. Through the combination of HDL assignments, Caffe-based training, quantization analysis, and FPGA synthesis, learners are equipped with a complete workflow for accelerator design, verification, and performance evaluation. A controlled experiment involved 10 participants show that the proposed method is effective in supporting AI learning.",
+   "citation_count": 0,
+   "url": "https://www.semanticscholar.org/paper/af6b6e48387233fb408bccc4b4b7b775e1881830",
+   "pdf_url": "https://www.shs-conferences.org/articles/shsconf/pdf/2025/14/shsconf_miced2025_01004.pdf",
+   "source": "semantic_scholar",
+   "source_id": "af6b6e48387233fb408bccc4b4b7b775e1881830",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/af6b6e48387233fb408bccc4b4b7b775e1881830",
+   "retrieved_at": "2026-11-06T06:38:18.006453Z"
+  },
+  {
+   "title": "Securing Transformer-based AI Execution via Unified TEEs and Crypto-protected Accelerators",
+   "authors": [
+    "Jiaqi Xue",
+    "Yifei Zhao",
+    "Mengxin Zheng",
+    "Yao, Fan",
+    "Yan Solihin",
+    "Qian Lou"
+   ],
+   "year": 2025,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2507.03278",
+   "abstract": "Recent advances in Transformer models, e.g., large language models (LLMs), have brought tremendous breakthroughs in various artificial intelligence (AI) tasks, leading to their wide applications in many security-critical domains. Due to their unprecedented scale and prohibitively high development cost, these models have become highly valuable intellectual property for AI stakeholders and are increasingly deployed via machine learning as a service (MLaaS). However, MLaaS often runs on untrusted cloud infrastructure, exposing data and models to potential breaches. Mainstream protection mechanisms leverage trusted execution environments (TEEs) where confidentiality and integrity for secretive data are shielded using hardware-based encryption and integrity checking. Unfortunately, running model inference entirely within TEEs is subject to non-trivial slowdown, which is further exacerbated in LLMs due to the substantial computation and memory footprint involved. Recent studies reveal that the hybrid TEE-based scheme offloading partial model inference operations to the untrusted accelerators (e.g., GPU) is a promising solution. However, prior offloading schemes fail to ensure dual protection of data and model in Transformer inference, as they cannot securely offload critical operations, i.e., Attention and SoftMax, forcing these computations to remain confined within TEEs. To address these challenges, we propose TwinShield, a framework enabling secure Transformer inference in heterogeneous TEE and accelerator systems with dual protection for both model and data. TwinShield offloads ~87% of computation to GPUs and delivers 4.0x - 6.1x speedups over previous approaches across various Transformer models.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W4414687701",
+   "pdf_url": "https://arxiv.org/pdf/2507.03278",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4414687701",
+   "source_url": "https://openalex.org/W4414687701",
+   "retrieved_at": "2026-11-06T06:38:16.778250Z"
+  },
+  {
+   "title": "Co-designing Trusted Execution Environment and Model Encryption for Secure High-Performance DNN Inference on FPGAs",
+   "authors": [
+    "Tsunato Nakai",
+    "Ryo Yamamoto"
+   ],
+   "year": 2024,
+   "venue": "International Symposium on Circuits and Systems",
+   "doi": "10.1109/ISCAS58744.2024.10558579",
+   "abstract": "AI processing units (APUs) may need to perform isolated execution for the confidentiality of model information and the integrity of execution tasks. Isolated execution of APUs significantly reduces the processing performance, which results in about three times the execution time overhead due to trusted execution environment (TEE) and cryptographic processing for isolated execution according to previous work. In this paper, we propose a high-performance, practical, and general-purpose isolated execution method of APUs by jointly co-designing APU data transfer and model encryption. In the evaluation results, our method can improve the execution time overhead by a factor of 2 or less compared with the previous work.",
+   "citation_count": 0,
+   "url": "https://www.semanticscholar.org/paper/a53f9410dcccefe380b3188d290693c27b3ec707",
+   "pdf_url": "",
+   "source": "semantic_scholar",
+   "source_id": "a53f9410dcccefe380b3188d290693c27b3ec707",
+   "source_url": "https://api.semanticscholar.org/graph/v1/paper/a53f9410dcccefe380b3188d290693c27b3ec707",
+   "retrieved_at": "2026-11-06T06:38:18.007333Z"
+  },
+  {
+   "title": "Obsidian: Cooperative State-Space Exploration for Performant Inference on Secure ML Accelerators",
+   "authors": [
+    "Sarbartha Banerjee",
+    "Shijia Wei",
+    "Prakash Ramrakhyani",
+    "Mohit Tiwari"
+   ],
+   "year": 2024,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2409.02817",
+   "abstract": "Trusted execution environments (TEEs) for machine learning accelerators are indispensable in secure and efficient ML inference. Optimizing workloads through state-space exploration for the accelerator architectures improves performance and energy consumption. However, such explorations are expensive and slow due to the large search space. Current research has to use fast analytical models that forego critical hardware details and cross-layer opportunities unique to the hardware security primitives. While cycle-accurate models can theoretically reach better designs, their high runtime cost restricts them to a smaller state space. We present Obsidian, an optimization framework for finding the optimal mapping from ML kernels to a secure ML accelerator. Obsidian addresses the above challenge by exploring the state space using analytical and cycle-accurate models cooperatively. The two main exploration components include: (1) A secure accelerator analytical model, that includes the effect of secure hardware while traversing the large mapping state space and produce the best m model mappings; (2) A compiler profiling step on a cycle-accurate model, that captures runtime bottlenecks to further improve execution runtime, energy and resource utilization and find the optimal model mapping. We compare our results to a baseline secure accelerator, comprising of the state-of-the-art security schemes obtained from guardnn [ 33 ] and sesame [11]. The analytical model reduces the inference latency by 20.5% for a cloud and 8.4% for an edge deployment with an energy improvement of 24% and 19% respectively. The cycle-accurate model, further reduces the latency by 9.1% for a cloud and 12.2% for an edge with an energy improvement of 13.8% and 13.1%.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W4403160490",
+   "pdf_url": "https://arxiv.org/pdf/2409.02817",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4403160490",
+   "source_url": "https://openalex.org/W4403160490",
+   "retrieved_at": "2026-11-06T06:38:16.778564Z"
+  },
+  {
+   "title": "Towards robust and secure deep learning: from training through deployment to inference.",
+   "authors": [],
+   "year": null,
+   "venue": "Digital Repository Service (Northeastern University)",
+   "doi": null,
+   "abstract": "In recent years, rapid advancements in deep learning have facilitated the proliferation of commercial deep neural network (DNN) models deployed in diverse applications, including autonomous driving, healthcare, and recommendation systems. However, this widespread adoption has intensified concerns regarding AI security throughout the lifecycle of a neural network, from training through deployment to inference. Multiple vulnerabilities have emerged that threaten confidentiality, robustness, and intellectual property (IP) rights, such as model extraction, membership inference, adversarial attacks, and unauthorized model transferring. This dissertation addresses these emerging security challenges by proposing a comprehensive three-tier defense framework that encompasses software robustness, system security, and hardware hardening. On the software level, we introduce a robust network architecture that mitigates unauthorized model utilization. Our novel applicability authorization algorithms, which integrate system-level optimization with model pruning, are specifically designed to prevent pre-trained models from being transferred to malicious domains. At the system level, the security of machine learning models is enhanced through the deployment of a Trusted Execution Environment (TEE). In particular, by partitioning a Graph Neural Network (GNN) prior to training, we propose a new system architecture that supports secure GNN deployment and inference. Additionally, recognizing the critical role of hardware in ensuring model robustness, we develop a physical signal-based detection method to identify adversarial examples during DNN inference. By monitoring the electromagnetic emanations from DNN accelerators, this method achieves high detection performance against adversarial attacks. In summary, protecting the security and privacy of machine learning models throughout their lifespan demands continuing holistic efforts and an integrated perspective on both model advancements and system-level strategies. This dissertation aims to pave the way towards a secure machine learning system capable of addressing the evolving challenges inherent in the foundation of modern artificial intelligence applications.--Author's abstract",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7221414509",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7221414509",
+   "source_url": "https://openalex.org/W7221414509",
+   "retrieved_at": "2026-11-06T06:38:16.779105Z"
+  },
+  {
+   "title": "Machine Learning for Healthcare Wearable Devices: The Big Picture",
+   "authors": [
+    "Farida Sabry",
+    "Tamer Ahmed Eltaras",
+    "Wadha Labda",
+    "Khawla Alzoubi",
+    "Qutaibah Marwan Malluhi"
+   ],
+   "year": 2022,
+   "venue": "Journal of Healthcare Engineering",
+   "doi": "10.1155/2022/4653923",
+   "abstract": "Using artificial intelligence and machine learning techniques in healthcare applications has been actively researched over the last few years. It holds promising opportunities as it is used to track human activities and vital signs using wearable devices and assist in diseases' diagnosis, and it can play a great role in elderly care and patient's health monitoring and diagnostics. With the great technological advances in medical sensors and miniaturization of electronic chips in the recent five years, more applications are being researched and developed for wearable devices. Despite the remarkable growth of using smart watches and other wearable devices, a few of these massive research efforts for machine learning applications have found their way to market. In this study, a review of the different areas of the recent machine learning research for healthcare wearable devices is presented. Different challenges facing machine learning applications on wearable devices are discussed. Potential solutions from the literature are presented, and areas open for improvement and further research are highlighted.",
+   "citation_count": 351,
+   "url": "https://openalex.org/W4224242327",
+   "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2022/4653923",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4224242327",
+   "source_url": "https://openalex.org/W4224242327",
+   "retrieved_at": "2026-11-06T06:38:18.898985Z"
+  },
+  {
+   "title": "Confidential Execution of Deep Learning Inference at the Untrusted Edge with ARM TrustZone",
+   "authors": [
+    "Md Shihabul Islam",
+    "Mahmoud Zamani",
+    "Chung Hwan Kim",
+    "Latifur R. Khan",
+    "Kevin W. Hamlen"
+   ],
+   "year": 2023,
+   "venue": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+   "doi": "10.1145/3577923.3583648",
+   "abstract": "This paper proposes a new confidential deep learning (DL) inference system with ARM TrustZone to provide confidentiality and integrity of DL models and data in an untrusted edge device with limited memory. Although ARM TrustZone supplies a strong, hardware-supported trusted execution environment for protecting sensitive code and data in an edge device against adversaries, resource limitations in typical edge devices have raised significant challenges for protecting on-device DL requiring large memory consumption without sacrificing the security and accuracy of the model. The proposed solution addresses this challenge without modifying the protected DL model, thereby preserving the original prediction accuracy. Comprehensive experiments using different DL architectures and datasets demonstrate that inference services for large and complex DL models can be deployed in edge devices with TrustZone with limited trusted memory, ensuring data confidentiality and preserving the original model's prediction exactness.",
+   "citation_count": 27,
+   "url": "https://openalex.org/W4366544910",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3577923.3583648",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4366544910",
+   "source_url": "https://openalex.org/W4366544910",
+   "retrieved_at": "2026-11-06T06:38:18.898701Z"
+  },
+  {
+   "title": "Shielding federated learning systems against inference attacks with ARM TrustZone",
+   "authors": [
+    "Aghiles Ait Messaoud",
+    "Sonia Ben Mokhtar",
+    "Vlad Nitu",
+    "Valerio Schiavoni"
+   ],
+   "year": 2022,
+   "venue": "International Middleware Conference",
+   "doi": "10.1145/3528535.3565255",
+   "abstract": "Federated Learning (FL) opens new perspectives for training machine learning models while keeping personal data on the users premises. Specifically, in FL, models are trained on the users' devices and only model updates (i.e., gradients) are sent to a central server for aggregation purposes. However, the long list of inference attacks that leak private data from gradients, published in the recent years, have emphasized the need of devising effective protection mechanisms to incentivize the adoption of FL at scale. While there exist solutions to mitigate these attacks on the server side, little has been done to protect users from attacks performed on the client side. In this context, the use of Trusted Execution Environments (TEEs) on the client side are among the most proposing solutions. However, existing frameworks (e.g., DarkneTZ) require statically putting a large portion of the machine learning model into the TEE to effectively protect against complex attacks or a combination of attacks. We present GradSec, a solution that allows protecting in a TEE only sensitive layers of a machine learning model, either statically or dynamically, hence reducing both the Trusted Computing Base (TCB) size and the overall training time by up to 30% and 56%, respectively compared to state-of-the-art competitors.",
+   "citation_count": 20,
+   "url": "https://openalex.org/W4306813589",
+   "pdf_url": "https://arxiv.org/pdf/2208.05895",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4306813589",
+   "source_url": "https://openalex.org/W4306813589",
+   "retrieved_at": "2026-11-06T06:38:18.898803Z"
+  },
+  {
+   "title": "Safe and Practical GPU Computation in TrustZone",
+   "authors": [
+    "Heejin Park",
+    "Felix Xiaozhu Lin"
+   ],
+   "year": 2023,
+   "venue": "European Conference on Computer Systems",
+   "doi": "10.1145/3552326.3567483",
+   "abstract": "For mobile devices, it is compelling to run sensitive GPU computation within a TrustZone trusted execution environment (TEE). To minimize GPU software deployed in TEE, the replay approach is promising: record CPU/GPU interactions on a full GPU stack outside the TEE; replay the interactions inside the TEE without the GPU stack. A key dilemma is that the recording process must both (1) occur in a safe environment and (2) access the exact GPU models to be used for replay. To this end, we present a novel recording architecture called GR-T: a mobile device possessing the GPU hardware collaborates with a GPU-less cloud service which runs the GPU software; the two parties exercise the GPU hardware/software jointly for recording. To overcome the resultant network delays, GR-T contributes optimizations: register access deferral, speculation, and meta-only synchronization. These techniques reduce the recording delay by 20x, from hundreds of seconds to tens of seconds. Replay-based GPU computation incurs 25% lower delays compared to native execution outside TEE. The code is available at https://github.com/bakhi/GPUReplay.",
+   "citation_count": 18,
+   "url": "https://openalex.org/W4372260654",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3552326.3567483",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4372260654",
+   "source_url": "https://openalex.org/W4372260654",
+   "retrieved_at": "2026-11-06T06:38:18.898915Z"
+  },
+  {
+   "title": "GPU-based Private Information Retrieval for On-Device Machine Learning Inference",
+   "authors": [
+    "Maximilian Lam",
+    "Jeff Johnson",
+    "Wenjie Xiong",
+    "Kiwan Maeng",
+    "Udit Gupta",
+    "Yang Li",
+    "Liangzhen Lai",
+    "Ilias Leontiadis A",
+    "Minsoo Rhu",
+    "Hsien-Hsin S. Lee",
+    "Vijay Janapa Reddi",
+    "Gu-Yeon Wei",
+    "David M. Brooks",
+    "G. Edward Suh"
+   ],
+   "year": 2024,
+   "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+   "doi": "10.1145/3617232.3624855",
+   "abstract": "On-device machine learning (ML) inference can enable the use of private user data on user devices without revealing them to remote servers. However, a pure on-device solution to private ML inference is impractical for many applications that rely on embedding tables that are too large to be stored on-device. In particular, recommendation models typically use multiple embedding tables each on the order of 1--10 GBs of data, making them impractical to store on-device. To overcome this barrier, we propose the use of private information retrieval (PIR) to efficiently and privately retrieve embeddings from servers without sharing any private information. As off-the-shelf PIR algorithms are usually too computationally intensive to directly use for latency-sensitive inference tasks, we 1) propose novel GPU-based acceleration of PIR, and 2) co-design PIR with the downstream ML application to obtain further speedup. Our GPU acceleration strategy improves system throughput by more than 20× over an optimized CPU PIR implementation, and our PIR-ML co-design provides an over 5× additional throughput improvement at fixed model quality. Together, for various on-device ML applications such as recommendation and language modeling, our system on a single V100 GPU can serve up to 100,000 queries per second---a > 100× throughput improvement over a CPU-based baseline---while maintaining model accuracy.",
+   "citation_count": 16,
+   "url": "https://openalex.org/W4394871761",
+   "pdf_url": "https://arxiv.org/pdf/2301.10904",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4394871761",
+   "source_url": "https://openalex.org/W4394871761",
+   "retrieved_at": "2026-11-06T06:38:18.899031Z"
+  },
+  {
+   "title": "Minimum viable device drivers for ARM trustzone",
+   "authors": [
+    "Liwei Guo",
+    "Felix Xiaozhu Lin"
+   ],
+   "year": 2022,
+   "venue": "European Conference on Computer Systems",
+   "doi": "10.1145/3492321.3519565",
+   "abstract": "While TrustZone can isolate IO hardware, it lacks drivers for modern IO devices. Rather than porting drivers, we propose a novel approach to deriving minimum viable drivers: developers exercise a full driver and record the driver/device interactions; the processed recordings, dubbed driverlets, are replayed in the TEE at run time to access IO devices. Driverlets address two key challenges: correctness and expressiveness, for which they build on a key construct called interaction template. The interaction template ensures faithful reproduction of recorded IO jobs (albeit on new IO data); it accepts dynamic input values; it tolerates nondeterministic device behaviors. We demonstrate driverlets on a series of sophisticated devices, making them accessible to Trust-Zone for the first time to our knowledge. Our experiments show that driverlets are secure, easy to build, and incur acceptable overhead (1.4×-2.7× compared to native drivers). Driverlets fill a critical gap in the TrustZone TEE, realizing its long-promised vision of secure IO.",
+   "citation_count": 16,
+   "url": "https://openalex.org/W4220890574",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3492321.3519565",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4220890574",
+   "source_url": "https://openalex.org/W4220890574",
+   "retrieved_at": "2026-11-06T06:38:18.898882Z"
+  },
+  {
+   "title": "Memory-Efficient and Secure DNN Inference on TrustZone-enabled Consumer IoT Devices",
+   "authors": [
+    "Xueshuo Xie",
+    "Haoxu Wang",
+    "Zhaolong Jian",
+    "Tao Li",
+    "Wei Wang",
+    "Zhiwei Xu",
+    "Guiling Wang"
+   ],
+   "year": 2024,
+   "venue": "IEEE Conference on Computer Communications (INFOCOM)",
+   "doi": "10.1109/infocom52122.2024.10621088",
+   "abstract": "Edge intelligence enables resource-demanding Deep Neural Network (DNN) inference without transferring original data, addressing concerns about data privacy in consumer Inter-net of Things (IoT) devices. For privacy-sensitive applications, deploying models in hardware-isolated trusted execution environments (TEEs) becomes essential. However, the limited secure memory in TEEs poses challenges for deploying DNN inference, and alternative techniques like model partitioning and offloading introduce performance degradation and security issues. In this paper, we present a novel approach for advanced model deployment in TrustZone that ensures comprehensive privacy preservation during model inference. We design a memory-efficient management method to support memory-demanding inference in TEEs. By adjusting the memory priority, we effectively mitigate memory leakage risks and memory overlap conflicts, resulting in 32 lines of code alterations in the trusted operating system. Additionally, we leverage two tiny libraries: S-Tinylib (2,538 LoCs), a tiny deep learning library, and Tinylibm (827 LoCs), a tiny math library, to support efficient inference in TEEs. We implemented a prototype on Raspberry Pi 3B+ and evaluated it using three well-known lightweight DNN models. The experimental results demonstrate that our design significantly improves inference speed by 3.13 times and reduces power consumption by over 66.5% compared to non-memory optimization method in TEEs.",
+   "citation_count": 13,
+   "url": "https://openalex.org/W4401508205",
+   "pdf_url": "https://arxiv.org/pdf/2403.12568",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4401508205",
+   "source_url": "https://openalex.org/W4401508205",
+   "retrieved_at": "2026-11-06T06:38:18.898846Z"
+  },
+  {
+   "title": "Safe and Practical GPU Acceleration in TrustZone",
+   "authors": [
+    "Heejin Park",
+    "Felix Xiaozhu Lin"
+   ],
+   "year": 2021,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2111.03065",
+   "abstract": "We present a holistic design for GPU-accelerated computation in TrustZone TEE. Without pulling the complex GPU software stack into the TEE, we follow a simple approach: record the CPU/GPU interactions ahead of time, and replay the interactions in the TEE at run time. This paper addresses the approach's key missing piece -- the recording environment, which needs both strong security and access to diverse mobile GPUs. To this end, we present a novel architecture called CODY, in which a mobile device (which possesses the GPU hardware) and a trustworthy cloud service (which runs the GPU software) exercise the GPU hardware/software in a collaborative, distributed fashion. To overcome numerous network round trips and long delays, CODY contributes optimizations specific to mobile GPUs: register access deferral, speculation, and metastate-only synchronization. With these optimizations, recording a compute workload takes only tens of seconds, which is up to 95% less than a naive approach; replay incurs 25% lower delays compared to insecure, native execution.",
+   "citation_count": 2,
+   "url": "https://openalex.org/W3212163112",
+   "pdf_url": "https://arxiv.org/pdf/2111.03065",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3212163112",
+   "source_url": "https://openalex.org/W3212163112",
+   "retrieved_at": "2026-11-06T06:38:18.898948Z"
+  },
+  {
+   "title": "Machine Learning with Confidential Computing: A Systematization of Knowledge",
+   "authors": [
+    "Fan Mo",
+    "Zahra Tarkhani",
+    "Hamed Haddadi"
+   ],
+   "year": 2024,
+   "venue": "ACM Computing Surveys",
+   "doi": "10.1145/3670007",
+   "abstract": "Privacy and security challenges in Machine Learning (ML) have become increasingly severe, along with ML’s pervasive development and the recent demonstration of large attack surfaces. As a mature system-oriented approach, Confidential Computing has been utilized in both academia and industry to mitigate privacy and security issues in various ML scenarios. In this article, the conjunction between ML and Confidential Computing is investigated. We systematize the prior work on Confidential Computing-assisted ML techniques that provide (i ) confidentiality guarantees and (ii ) integrity assurances and discuss their advanced features and drawbacks. Key challenges are further identified, and we provide dedicated analyses of the limitations in existing Trusted Execution Environment (TEE) systems for ML use cases. Finally, prospective works are discussed, including grounded privacy definitions for closed-loop protection, partitioned executions of efficient ML, dedicated TEE-assisted designs for ML, TEE-aware ML, and ML full pipeline guarantees. By providing these potential solutions in our systematization of knowledge, we aim to build the bridge to help achieve a much stronger TEE-enabled ML for privacy guarantees without introducing computation and system costs.",
+   "citation_count": 46,
+   "url": "https://openalex.org/W4399291916",
+   "pdf_url": "https://arxiv.org/pdf/2208.10134",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4399291916",
+   "source_url": "https://openalex.org/W4399291916",
+   "retrieved_at": "2026-11-06T06:38:23.172227Z"
+  },
+  {
+   "title": "Confidential Computing on Heterogeneous CPU-GPU Systems: Survey and Future Directions",
+   "authors": [
+    "Qifan Wang",
+    "David Oswald"
+   ],
+   "year": 2026,
+   "venue": "ACM Computing Surveys",
+   "doi": "10.1145/3793532",
+   "abstract": "In recent years, the widespread informatization and rapid data explosion have increased the demand for high-performance heterogeneous systems that integrate multiple computing cores such as Central Processing Units (CPUs), Graphics Processing Units (GPUs), Application Specific Integrated Circuits (ASICs), and Field Programmable Gate Arrays (FPGAs). The combination of CPU and GPU is particularly popular due to its versatility. However, these heterogeneous systems face significant security and privacy risks. Advances in privacy-preserving techniques, especially hardware-based Trusted Execution Environments (TEEs), offer effective protection for GPU applications. Nonetheless, the potential security risks involved in extending TEE to GPU in heterogeneous systems remain uncertain and need further investigation. To investigate these risks in depth, we study the existing popular GPU TEE designs and summarize and compare their key implications. Additionally, we review existing powerful attacks on GPU and traditional TEE deployed on CPUs, along with the efforts to mitigate these threats. We identify potential attack surfaces introduced by GPU TEE and provide insights into key considerations for designing secure GPU TEE. This survey is timely as new TEE for heterogeneous systems, particularly GPU, are being developed, highlighting the need to understand potential security threats and build both efficient and secure systems.",
+   "citation_count": 10,
+   "url": "https://openalex.org/W4402952692",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4402952692",
+   "source_url": "https://openalex.org/W4402952692",
+   "retrieved_at": "2026-11-06T06:38:23.172768Z"
+  },
+  {
+   "title": "ccAI: A Compatible and Confidential System for AI Computing",
+   "authors": [
+    "Chenxu Wang",
+    "Danqing Tang",
+    "Changxu Ci",
+    "Junjie Huang",
+    "Yankai Xu",
+    "Fengwei Zhang",
+    "Jiannong Cao",
+    "Jie Song",
+    "Shoumeng Yan",
+    "Tao Wei",
+    "Zhengyu He"
+   ],
+   "year": 2025,
+   "venue": "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+   "doi": "10.1145/3725843.3756104",
+   "abstract": "Confidential xPU computing has emerged as a prominent technique for effectively securing users' AI computing workloads on heterogeneous systems equipped with xPUs.Although the industry adopts this technology in cutting-edge hardware (e.g.NVIDIA H100 GPU) to safeguard high-performance AI computing, most clouds still rely on legacy xPUs and suffer from data leakage problems.",
+   "citation_count": 3,
+   "url": "https://openalex.org/W4415293796",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3725843.3756104",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4415293796",
+   "source_url": "https://openalex.org/W4415293796",
+   "retrieved_at": "2026-11-06T06:38:23.172435Z"
+  },
+  {
+   "title": "Heterogeneous Confidential Computing System for Large Language Models: A Survey",
+   "authors": [
+    "Hao Lan",
+    "Ziang Zhou",
+    "Zhu Qi",
+    "Wei Yan",
+    "Qinfen Hao",
+    "Xiaochun Ye",
+    "Yong Liu",
+    "Ninghui Sun"
+   ],
+   "year": 2025,
+   "venue": "ACM Transactions on Architecture and Code Optimization",
+   "doi": "10.1145/3779307",
+   "abstract": "The rapid progress of large language models (LLMs) has driven their deployment on heterogeneous computing platforms using accelerators such as GPUs and NPUs to meet growing computational demands. However, this paradigm transition introduces critical security and privacy risks that are uniquely intensified by the characteristics of LLM workloads. These models embed high intellectual property value, making them prime targets for adversaries. Furthermore, their autoregressive generation process makes them exceptionally sensitive to latency, magnifying the performance impact of any security overhead. Existing confidential computing solutions are predominantly CPU-centric, leaving critical computation on accelerators unprotected. This article provides a survey of technologies for securing LLMs on heterogeneous confidential computing platforms. We analyze the threat landscape of heterogeneous LLM deployment, identifying risks across hardware interconnects, complex software stacks, and LLM-specific properties. These risks include data leakage during transfer, interference in multi-tenant execution, and limited trust in accelerator components. To address these challenges, we review key enabling technologies including secure I/O, tenant isolation, and device attestation, which together form the foundation for building trusted execution paths across heterogeneous platforms. We evaluate representative academic and industrial systems for GPUs and NPUs, summarizing their protection strategies and current limitations. Finally, we highlight open research directions such as fine-grained protection of LLM runtime state, low-overhead cryptographic engines, and formal methods for building verifiable systems. Our goal is to support secure and efficient LLM execution through the integration of confidential computing as a foundational element in heterogeneous system design.",
+   "citation_count": 2,
+   "url": "https://openalex.org/W4417113714",
+   "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3779307",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4417113714",
+   "source_url": "https://openalex.org/W4417113714",
+   "retrieved_at": "2026-11-06T06:38:23.172329Z"
+  },
+  {
+   "title": "An Early Experience With Confidential Computing Architecture for On-Device Model Protection",
+   "authors": [
+    "Sina Abdollahi",
+    "Mohammad M Maheri",
+    "Sandra Siby",
+    "Marios Kogias",
+    "Hamed Haddadi"
+   ],
+   "year": 2025,
+   "venue": "IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)",
+   "doi": "10.1109/eurospw67616.2025.00052",
+   "abstract": "Deploying machine learning (ML) models on user devices can improve privacy (by keeping data local) and reduce inference latency. Trusted Execution Environments (TEEs) are a practical solution for protecting proprietary models, yet existing TEE solutions have architectural constraints that hinder on-device model deployment. Arm Confidential Computing Architecture (CCA), a new Arm extension, addresses several of these limitations and shows promise as a secure platform for on-device ML. In this paper, we evaluate the performance–privacy trade-offs of deploying models within CCA, highlighting its potential to enable confidential and efficient ML applications. Our evaluations show that CCA can achieve an overhead of, at most, 22 % in running models of different sizes and applications, including image classification, voice recognition, and chat assistants. This performance overhead comes with privacy benefits, for example, our framework can successfully protect the model against membership inference attack by 8.3 % reduction in the adversary's success rate. To support further research and early adoption, we make our code and methodology publicly available.",
+   "citation_count": 2,
+   "url": "https://openalex.org/W4413886626",
+   "pdf_url": "https://arxiv.org/pdf/2504.08508",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4413886626",
+   "source_url": "https://openalex.org/W4413886626",
+   "retrieved_at": "2026-11-06T06:38:23.172528Z"
+  },
+  {
+   "title": "STEEL: Sparsity-Aware Fused Attention for Energy-Efficient Long-Sequence Inference on AMD's XDNA NPU",
+   "authors": [
+    "Victor J. B. Jung",
+    "Gagandeep Singh",
+    "Joseph Melber",
+    "Kristof Denolf",
+    "Francesco Conti",
+    "Luca Benini C"
+   ],
+   "year": 2026,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2607.09385",
+   "abstract": "The growing adoption of large language model-based agents within operating system workflows has increased the importance of energy-efficient inference on laptop-class systems-on-chip (SoCs). While cloud offloading remains common, it introduces reliability and privacy concerns that are particularly problematic for agentic workloads. Recent laptop SoCs, therefore, incorporate neural processing engines (NPUs) optimized for energy efficiency; however, effectively mapping attention mechanisms onto NPUs remains challenging due to architectural diversity and explicit data-movement programming models. In this work, we present STEEL, the first open-source implementation of FlashAttention targeting XDNA-like NPUs. STEEL introduces a dataflow formulation of prefill attention, enabling efficient exploitation of spatial parallelism and on-chip memory. Furthermore, STEEL addresses the load imbalance induced by the causal mask by leveraging a sparsity-aware pipeline placement onto the NPU array, reducing synchronization overhead and improving utilization. We evaluate STEEL on the AMD Ryzen AI 9 HX 370 SoC and compare its performance against optimized CPU and GPU implementations. Experimental results show that STEEL reduces energy consumption by an average of 9.17x and 1.75x relative to CPU and GPU baselines, respectively. On XDNA 1, STEEL achieves an average 9.6x latency reduction over the prior state of the art, and delivers a 22.8x speedup on average compared to a layer-by-layer attention implementation on XDNA 2.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7168155880",
+   "pdf_url": "https://arxiv.org/pdf/2607.09385",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7168155880",
+   "source_url": "https://openalex.org/W7168155880",
+   "retrieved_at": "2026-11-06T06:38:23.172678Z"
+  },
+  {
+   "title": "NeutronSparse: Coordinating Heterogeneous Engines for Sparse Matrix Multiplication on NPUs",
+   "authors": [
+    "Xin Ai",
+    "Zeyu Ling",
+    "Hao Yuan",
+    "Qiange Wang",
+    "Yanfeng Zhang",
+    "Yutao Peng",
+    "Ge Yu"
+   ],
+   "year": 2026,
+   "venue": "Proceedings of the ACM on Management of Data",
+   "doi": "10.1145/3837119",
+   "abstract": "Sparse matrix–matrix multiplication (SpMM) is a fundamental data operation for large-scale sparse data processing. With NPUs increasingly deployed in data centers for their performance and energy efficiency, accelerating SpMM on these platforms is a natural choice. However, high-performance SpMM on NPUs poses a data management challenge, as irregular sparsity demands efficient data organization and scheduling. On Ascend 910B, the official MindSpore implementation achieves only 36.3% of the performance of GPU-based sparse libraries such as cuSPARSE on NVIDIA A100. To this end, we conduct an in-depth architectural analysis of SpMM execution on NPUs versus GPU and identify that the key performance bottleneck for SpMM on NPUs lies in the lack of efficient coordination across heterogeneous compute units under tile-based execution model. Therefore, we propose NeutronSparse, a coordination-first SpMM framework for NPUs. NeutronSparse integrates two key techniques: (i) Sparsity-aware coordination of heterogeneous engines, which adaptively partitions and balances workloads between heterogeneous compute units to keep them busy, and (ii) Locality-aware tile orchestrating, which reorganizes and reuses data tiles to reduce redundant computation and data movement overhead. Evaluations on Ascend 910B show that NeutronSparse achieves 1.26x-7.78x speedup over NPU baselines and 1.03x–3.07x speedup over leading GPU libraries on NVIDIA A100, revealing untapped potential of NPUs for sparse computation.",
+   "citation_count": 0,
+   "url": "https://openalex.org/W7165615031",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W7165615031",
+   "source_url": "https://openalex.org/W7165615031",
+   "retrieved_at": "2026-11-06T06:38:23.172865Z"
+  },
+  {
+   "title": "WaTZ: A Trusted WebAssembly Runtime Environment with Remote Attestation for TrustZone",
+   "authors": [
+    "Jämes Ménétrey",
+    "Marcelo Pasin",
+    "Pascal A. Felber",
+    "Valerio Schiavoni"
+   ],
+   "year": 2022,
+   "venue": "IEEE International Conference on Distributed Computing Systems (ICDCS)",
+   "doi": "10.1109/icdcs54860.2022.00116",
+   "abstract": "WebAssembly (Wasm) is a novel low-level bytecode format that swiftly gained popularity for its efficiency, versatility and security, with near-native performance. Besides, trusted execution environments (TEEs) shield critical software assets against compromised infrastructures. However, TEEs do not guarantee the code to be trustworthy or that it was not tampered with. Instead, one relies on remote attestation to assess the code before execution. This paper describes WaTZ, which is (i) an efficient and secure runtime for trusted execution of Wasm code for Arm’s TrustZone TEE, and (ii) a lightweight remote attestation system optimised for Wasm applications running in TrustZone, as it lacks built-in mechanisms for attestation. The remote attestation protocol is formally verified using a state-of-the-art analyser and model checker. Our extensive evaluation of Arm-based hardware uses synthetic and real-world benchmarks, illustrating typical tasks IoT devices achieve. WaTZ’s execution speed is on par with Wasm runtimes in the normal world and reaches roughly half the speed of native execution, which is compensated by the additional security guarantees and the inter-operability offered by Wasm. WaTZ is open-source and available on GitHub along with instructions to reproduce our experiments.",
+   "citation_count": 39,
+   "url": "https://openalex.org/W4313129540",
+   "pdf_url": "https://arxiv.org/pdf/2206.08722",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4313129540",
+   "source_url": "https://openalex.org/W4313129540",
+   "retrieved_at": "2026-11-06T06:38:26.993945Z"
+  },
+  {
+   "title": "TS-Perf: General Performance Measurement of Trusted Execution Environment and Rich Execution Environment on Intel SGX, Arm TrustZone, and RISC-V Keystone",
+   "authors": [
+    "Kuniyasu Suzaki",
+    "Kenta Nakajima",
+    "Tsukasa Oi",
+    "Akira Tsukamoto"
+   ],
+   "year": 2021,
+   "venue": "IEEE Access",
+   "doi": "10.1109/access.2021.3112202",
+   "abstract": "A trusted execution environment (TEE) is a new hardware security feature that is isolated from a normal OS (i.e., rich execution environment (REE)). The TEE enables us to run a critical process, but the behavior is invisible for security, which makes it difficult to debug and tune the performance. In addition, the hardware/software architectures of TEE are different for CPUs. For example, Intel SGX allows user-mode only, although ARM TrustZone and RISC-V Keystone run a trusted OS. In addition, each TEE has each SDK for programming and cannot write a common program. These features make it difficult to compare the performance fairly between TEE and REE on different CPUs. To obtain precise performance and behavior in TEE, we propose TS-perf which is a compiler-based performance measurement method. TS-perf accesses the hardware timestamp counter in TEE as well as REE and keeps a precise log. The codes for measurement are inserted in a TEE binary by the compiler options (i.e., profile option, constructor, and destructor). Furthermore, we utilize the separate compilation technique, and the same benchmark binary is used for a fair comparison between TEE and REE. TS-perf is implemented for three TEE architectures (ARM TrustZone, Intel SGX, and RISC-V Keystone) and measures the performance of GlobalPlatform’s TEE internal APIs, matrix multiplication, memory access, and storage access. The comparisons showthe difference in performance between TEE and REE and the unusual behavior of trusted applications (TAs).",
+   "citation_count": 29,
+   "url": "https://openalex.org/W3199104148",
+   "pdf_url": null,
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3199104148",
+   "source_url": "https://openalex.org/W3199104148",
+   "retrieved_at": "2026-11-06T06:38:26.994093Z"
+  },
+  {
+   "title": "Breaking TrustZone memory isolation and secure boot through malicious hardware on a modern FPGA-SoC",
+   "authors": [
+    "Mathieu Gross",
+    "Nisha Jacob",
+    "Andreas Zankl",
+    "Georg Sigl"
+   ],
+   "year": 2021,
+   "venue": "Journal of Cryptographic Engineering",
+   "doi": "10.1007/s13389-021-00273-8",
+   "abstract": "Abstract FPGA-SoCs are heterogeneous embedded computing platforms consisting of reconfigurable hardware and high-performance processing units. This combination offers flexibility and good performance for the design of embedded systems. However, allowing the sharing of resources between an FPGA and an embedded CPU enables possible attacks from one system on the other. This work demonstrates that a malicious hardware block contained inside the reconfigurable logic can manipulate the memory and peripherals of the CPU. Previous works have already considered direct memory access attacks from malicious logic on platforms containing no memory isolation mechanism. In this work, such attacks are investigated on a modern platform which contains state-of-the-art memory and peripherals isolation mechanisms. We demonstrate two attacks capable of compromising a Trusted Execution Environment based on ARM TrustZone and show a new attack capable of bypassing the secure boot configuration set by a device owner via the manipulation of Battery-Backed RAM and eFuses from malicious logic.",
+   "citation_count": 13,
+   "url": "https://openalex.org/W3200312173",
+   "pdf_url": "https://link.springer.com/content/pdf/10.1007/s13389-021-00273-8.pdf",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3200312173",
+   "source_url": "https://openalex.org/W3200312173",
+   "retrieved_at": "2026-11-06T06:38:26.993790Z"
+  },
+  {
+   "title": "virtCCA: Virtualized Arm Confidential Compute Architecture with TrustZone",
+   "authors": [
+    "Xiangyi Xu",
+    "Wenhao Wang",
+    "Yongzheng Wu",
+    "Wang, Chenyu",
+    "Zhu, Huifeng",
+    "Ma, Haocheng",
+    "Min, Zhennan",
+    "Pang, Zixuan",
+    "Hou, Rui",
+    "Jin, Yier"
+   ],
+   "year": 2023,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2306.11011",
+   "abstract": "Arm introduced the Confidential Compute Architecture (CCA) in the upcoming Armv9-A architecture, enabling the support of confidential virtual machines (CVMs) in a separate world called the Realm world, providing protection from untrusted normal world. While CCA offers a promising future for confidential computing, the widespread commercial CCA hardware is not available in the near future. To fill this gap, we present virtCCA, an architecture that facilitates virtualized CCA using TrustZone, a mature hardware feature on existing Arm platforms. Notably, virtCCA can be implemented on platforms equipped with the Secure EL2 (S-EL2) extension from ARMv8.4 onwards, as well as on earlier platforms that lack S-EL2 support. virtCCA provides strong compatibility with the CCA specifications at the API level. We developed the entire CCA software and firmware stack on top of virtCCA, including the enhancements to the normal world's KVM to support CVMs, and the TrustZone Management Monitor (TMM) that enforces isolation among CVMs and provides CVM lifecycle management. We have implemented virtCCA on real Arm servers, both with and without S-EL2 support. Our evaluation on micro-benchmarks and macrobenchmarks demonstrates that the overhead of running CVMs is acceptable compared to running normal-world VMs. Specifically, in a set of real-world workloads, the overhead of virtCCA-SEL2 is less than 29.7% for I/O intensive workloads, while virtCCA-EL3 outperforms the baseline in most cases.",
+   "citation_count": 5,
+   "url": "https://openalex.org/W4381571627",
+   "pdf_url": "https://arxiv.org/pdf/2306.11011",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W4381571627",
+   "source_url": "https://openalex.org/W4381571627",
+   "retrieved_at": "2026-11-06T06:38:26.993412Z"
+  },
+  {
+   "title": "Customizing Trusted AI Accelerators for Efficient Privacy-Preserving Machine Learning",
+   "authors": [
+    "Xie, Peichen",
+    "Xuanle Ren",
+    "Guangyu Sun"
+   ],
+   "year": 2020,
+   "venue": "arXiv (Cornell University)",
+   "doi": "10.48550/arxiv.2011.06376",
+   "abstract": "The use of trusted hardware has become a promising solution to enable privacy-preserving machine learning. In particular, users can upload their private data and models to a hardware-enforced trusted execution environment (e.g. an enclave in Intel SGX-enabled CPUs) and run machine learning tasks in it with confidentiality and integrity guaranteed. To improve performance, AI accelerators have been widely employed for modern machine learning tasks. However, how to protect privacy on an AI accelerator remains an open question. To address this question, we propose a solution for efficient privacy-preserving machine learning based on an unmodified trusted CPU and a customized trusted AI accelerator. We carefully leverage cryptographic primitives to establish trust and protect the channel between the CPU and the accelerator. As a case study, we demonstrate our solution based on the open-source versatile tensor accelerator. The result of evaluation shows that the proposed solution provides efficient privacy-preserving machine learning at a small design cost and moderate performance overhead.",
+   "citation_count": 3,
+   "url": "https://openalex.org/W3099591585",
+   "pdf_url": "https://arxiv.org/pdf/2011.06376",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3099591585",
+   "source_url": "https://openalex.org/W3099591585",
+   "retrieved_at": "2026-11-06T06:38:26.994237Z"
+  },
+  {
+   "title": "Arm TrustZone: evaluating the diversity of the memory subsystem",
+   "authors": [
+    "José Alberto Moreira e Silva"
+   ],
+   "year": 2019,
+   "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "doi": null,
+   "abstract": "The diversification of the embedded market has led the once single-purpose built embedded device to become a broader concept that can accommodate more general-purpose solutions, by widening its hardware and software resources.A huge diversity in system resources and requirements has boosted the investigation around virtualization technology, which is becoming prevalent in the embedded systems domain, allowing timing and spatial sharing of hardware and software resources between specialized subsystems.As strict timing demands imposed in realtime virtualized systems must be met, coupled with a small margin for the penalties incurred by conventional software-based virtualization, resort to hardware-assisted solutions has become indispensable.Although not a virtualization but security-oriented technology, Arm TrustZone is seen by many as a reliable hardware-based virtualization alternative, with the low cost and high spread of TrustZone-enabled processors standing as strong arguments for its acceptance.But, since Trust-Zone only dictates the hardware infrastructure foundations, providing SoC designers with a range of components that can fulfil specific functions, several key-components and subsystems of this technology are implementation defined.This approach may hinder a system designer's work, as it may impair and make the portability of system software a lot more complicated.As such, this thesis proposes to examine how different manufacturers choose to work with the TrustZone architecture, and how the changes introduced by this technology may affect the security and performance of TrustZone-assisted virtualization solutions, in order to scale back those major constraints.It identifies the main properties that impact the creation and execution of system software and points into what may be the most beneficial approaches for developing and using TrustZone-assisted hardware and software.viResumo A recente metamorfose na área dos sistemas embebidos transformou estes dispositivos, outrora concebidos com um único e simples propósito, num aglomerado de subsistemas prontos para integrar soluções mais flexíveis.Este aumento de recursos e de requisitos dos sistemas potenciou a investigação em soluções de virtualização dos mesmos, permitindo uma partilha simultânea de recursos de hardware e software entre os vários subsistemas.A proliferação destas soluções neste domínio, onde os tempos de execução têm de ser respeitados e a segurança é um ponto-chave, tem levado à adoção de técnicas de virtualização assistidas por hardware.Uma tecnologia que tem vindo a ser utilizada para este fim é a Arm TrustZone, apesar de inicialmente ter sido desenvolvida como uma tecnologia de proteção, dado a sua maior presença em placas de médio e baixo custo quando comparada a outras tecnologias.Infelizmente, dado que a TrustZone apenas fornece diretrizes base sobre as quais os fabricantes podem contruir os seus sistemas, as especificações da tecnologia divergem de fabricante para fabricante, ou até entre produtos com a mesma origem.Aliada à geral escassez de informação sobre esta tecnologia, esta característica pode trazer problemas para a criação e portabilidade de software de sistema dependente desta tecnologia.Como tal, a presente tese propõe examinar, de uma forma sistematizada, de que forma diferentes fabricantes escolhem implementar sistemas baseados na arquitetura TrustZone e em que medida as mudanças introduzidas por esta tecnologia podem afetar a segurança e desempenho de soluções de virtualização baseadas na mesma.São identificadas as principais características que podem influenciar a criação e execução de software de sistema e potenciais medidas para diminuir o seu impacto, assim como boas práticas a seguir no desenvolvimento na utilização de software e hardware baseados na TrustZone.",
+   "citation_count": 1,
+   "url": "https://openalex.org/W3021836752",
+   "pdf_url": "http://hdl.handle.net/1822/64850",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W3021836752",
+   "source_url": "https://openalex.org/W3021836752",
+   "retrieved_at": "2026-11-06T06:38:26.993015Z"
+  },
+  {
+   "title": "A TrustZone-assisted Secure Silicon on a Co-Design Framework",
+   "authors": [
+    "Sérgio Pereira"
+   ],
+   "year": 2018,
+   "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "doi": "10.13140/rg.2.2.19461.09448",
+   "abstract": "Embedded systems were for a long time, single-purpose and closed systems, characterized by hardware resource constraints and real-time requirements. Nowadays, their functionality is ever-growing, coupled with an increasing complexity and heterogeneity. Embedded applications increasingly demand employment of general-purpose operating systems (GPOSs) to handle operator interfaces and general-purpose computing tasks, while simultaneously ensuring the strict timing requirements. Virtualization, which enables multiple operating systems (OSs) to run on top of the same hardware platform, is gaining momentum in the embedded systems arena, driven by the growing interest in consolidating and isolating multiple and heterogeneous environments. The penalties incurred by classic virtualization approaches is pushing research towards hardware-assisted solutions. Among the existing commercial off-the-shelf (COTS) technologies for virtualization, ARM TrustZone technology is gaining momentum due to the supremacy and lower cost of TrustZone-enabled processors. Programmable system-on-chips (SoCs) are becoming leading players in the embedded systems space, because the combination of a plethora of hard resources with programmable logic enables the efficient implementation of systems that perfectly fit the heterogeneous nature of embedded applications. Moreover, novel disruptive approaches make use of field-programmable gate array (FPGA) technology to enhance virtualization mechanisms. This master’s thesis proposes a hardware-software co-design framework for easing the economy of addressing the new generation of embedded systems requirements. ARM TrustZone is exploited to implement the root-of-trust of a virtualization-based architecture that allows the execution of a GPOS side-by-side with a real-time OS (RTOS). RTOS services were offloaded to hardware, so that it could present simultaneous improvements on performance and determinism. Instead of focusing in a concrete application, the goal is to provide a complete framework, specifically tailored for Zynq-base devices, that developers can use to accelerate a bunch of distinct applications across different embedded industries.",
+   "citation_count": 1,
+   "url": "https://openalex.org/W2981390123",
+   "pdf_url": "http://hdl.handle.net/1822/61710",
+   "source": "openalex",
+   "source_id": "https://openalex.org/W2981390123",
+   "source_url": "https://openalex.org/W2981390123",
+   "retrieved_at": "2026-11-06T06:38:26.993239Z"
+  }
+ ],
+ "B_results": [
+  {
+   "title": "Latency Prediction for LLM Inference on NPU Systems",
+   "url": "http://arxiv.org/abs/2606.18042v2",
+   "snippet": "Deploying Large Language Models (LLMs) requires exploring a large configuration space spanning parallelization strategies, batching techniques, and scheduling policies. Exhaustive measurement across this space is impractical, making latency prediction essential for system optimization. While NPUs have emerged as accelerators designed for LLM inference, no prediction methodology has been established for them. Specifically, applying prior work to LLM inference latency prediction on NPUs faces three challenges: undisclosed microarchitecture of commercial NPUs, unpredictable compiler optimizations, and latency non-linearity induced by bucketing. We present LENS, a latency estimator that predicts NPU inference latency without information on the microarchitecture or compiler, and captures the non-linear latency induced by bucketing. LENS profiles each bucket with two end-to-end (E2E) measurements and composes the results to predict latency for arbitrary input-output length combinations. We validate LENS across NPUs from multiple vendors, several LLMs, and diverse workloads, achieving a mean prediction error of 2.15\\%. We further compare LENS against two methodologically related baselines, confirming the validity of its approach.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106021Z"
+  },
+  {
+   "title": "Development of NPU Operating System Platform for Inference of Multiple Neural Networks on Multiple Heterogeneous NPU Devices",
+   "url": "http://www.dbpia.co.kr/Journal/ArticleDetail/NODE10501427",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106065Z"
+  },
+  {
+   "title": "TZ-LLM: Protecting On-Device Large Language Models with Arm TrustZone",
+   "url": "http://dl.acm.org/citation.cfm?id=3769334",
+   "snippet": "Large Language Models (LLMs) deployed on mobile devices offer benefits like user privacy and reduced network latency, but introduce a significant security risk: the leakage of proprietary models to end users. To mitigate this risk, we propose a system design for protecting on-device LLMs using Arm Trusted Execution Environment (TEE), TrustZone. Our system addresses two primary challenges: (1) The dilemma between memory efficiency and fast inference (caching model parameters within TEE memory). (2) The lack of efficient and secure Neural Processing Unit (NPU) time-sharing between Rich Execution Environment (REE) and TEE. Our approach incorporates two key innovations. First, we employ pipelined restoration, leveraging the deterministic memory access patterns of LLM inference to prefetch parameters on demand, hiding memory allocation, I/O and decryption latency under computation time. Second, we introduce a co-driver design, creating a minimal data plane NPU driver in the TEE that collaborates with the full-fledged REE driver. This reduces the TEE TCB size and eliminates control plane reinitialization overhead during NPU world switches. We implemented our system on the emerging OpenHarmony OS and the llama.cpp inference framework, and evaluated it with various LLMs on an Arm Rockchip device. Compared to a strawman TEE baseline lacking our optimizations, our system reduces TTFT by up to 90.9% and increases decoding speed by up to 23.2%.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106087Z"
+  },
+  {
+   "title": "When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference",
+   "url": "http://arxiv.org/abs/2605.27435v1",
+   "snippet": "Deploying large language models (LLMs) on mobile devices increasingly relies on heterogeneous execution, yet no prior study has systematically characterized NPU effectiveness at the operator and pipeline level. We present the first stage-aware, multi-level benchmarking study of mobile LLM inference on a CPU-NPU heterogeneous SoC. We introduce an OPMASK-based controlled pipeline decomposition methodology that isolates communication, quantization, and computation overheads within the NPU execution path. Our results reveal a counter-intuitive stage-level performance reversal: CPUs outperform NPUs in the compute-intensive Prefill stage (up to 1.6x), while NPUs provide only limited acceleration in the memory-bound Decode stage (1.05-1.2x). We further show that scheduling overhead and cross-backend fallback reduce the practical benefits of NPU offloading. For the energy trend, increasing NPU offloading leads to higher energy consumption (up to 51%). Based on these findings, we derive design guidelines for NPU architects targeting on-device LLM inference.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106108Z"
+  },
+  {
+   "title": "Hanguang 800 NPU – The Ultimate AI Inference Solution for Data Centers",
+   "url": "https://ieeexplore.ieee.org/document/9220619/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106129Z"
+  },
+  {
+   "title": "Cross-Core Inference Offload as an Operating-System Service on Dual-Core Microcontrollers",
+   "url": "https://arxiv.org/pdf/2607.12620.pdf",
+   "snippet": "Dual-core MCUs are asymmetric: on NXP's MCXN947, the second Cortex-M33 has no FPU, DSP extension, TrustZone, or MPU. We treat the asymmetry as a design input in the Phase 3 dual-core architecture of SynapticOS, an open-source Zephyr-based runtime: the AI runtime (models, NPU/DSP, scheduler) lives on the capable core, and the application core reaches inference only via a message-based OS service -- a remote system call. The transport is a pair of lock-free single-producer/single-consumer rings in shared SRAM: one writer per index, free-running 32-bit counters, ordering by data-memory barriers alone (the platform has no cross-core atomics). Because ring state is shared, a rebooting application core rejoins unaided. Requests carry priority classes, errors and timeouts propagate to the caller, and tensors stage zero-copy in a shared slot -- a 27 KB frame cannot exist twice in 64 KB of RAM. Measured on the FRDM-MCXN947 (both cores 150 MHz): the application core boots in 1,514 us and completes the handshake in 2,554 us, bit-identical over 11 boots; round trips are 15 us typical / 81 us worst-case (50 us budget); pushes cost 25 cycles; a 1,913-serve two-model soak had zero errors (stub-NPU latencies bracket transport, not silicon). An MPU region on the runtime core guards the application core's RAM (fault-injection verified); protection is one-directional -- the application core has no MPU, and ARMv8-M cannot block privileged reads. Two hardware-revealed defects are reported: releasing the second core into erased flash wedges the whole chip and its debug port (now prevented by a ROM-API blank check), and a Zephyr flash-driver Kconfig silently disarmed the devicetree MPU guard (now programmed at runtime). Firmware is 98.9 KB flash (runtime core) and 32.4 KB (application core, 42.6 of 64 KB RAM); 108 tests in 13 suites pass 100%. Apache 2.0: https://github.com/Dimitrios-Kafetzis/SynapticOS",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106149Z"
+  },
+  {
+   "title": "Efficient On-Device Diffusion LLM Inference with Mobile NPU",
+   "url": "http://arxiv.org/abs/2606.13740v1",
+   "snippet": "Diffusion large language models (dLLMs) accelerate generation by denoising multiple tokens in parallel, making them attractive for latency-sensitive mobile inference. However, repeated denoising introduces substantial computation on smartphones. Mobile neural processing units (NPUs) offer high-throughput dense matrix computation, but efficiently exploiting them remains challenging: token commitment shrinks per-block effective workloads, token revision complicates KV cache reuse, and limited NPU-visible address space incurs costly remapping and data transfer overheads. In this paper, we propose llada.cpp, the first NPU-aware inference framework for accelerating dLLMs on smartphones. llada.cpp aligns block-wise dLLM inference with the execution characteristics of mobile NPUs through three techniques. (1) Multi-Block Speculative Decoding fills the shrinking workload in late-stage current-block decoding with speculative future-block tokens. (2) Dual-Path Progressive Revision keeps committed tokens revisable until stable and refreshes unstable tokens through a CPU-side path without stalling dense NPU execution. (3) Swap-Optimized Memory Runtime compacts NPU-visible address layouts and overlaps data staging with NPU computation to reduce remapping and transfer overheads. We implement llada.cpp as an end-to-end framework and evaluate it across diverse hardware platforms and dLLM workloads. llada.cpp reduces LLaDA-8B generation latency by 17x-42x over the CPU baseline with prefix KV cache reuse, while preserving generation quality.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106169Z"
+  },
+  {
+   "title": "UniOpt: Large Model Training and Inference Optimization Based on ARM and NPU",
+   "url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176171093.30943761/v1",
+   "snippet": "<jats:p>As large language models surpass the hundredbillion parameter scale, traditional x86+GPU systems suffer from issues of high cost, power use, and supply-chain constraints. Heterogeneous computing platforms based on ARM processors and Neural Processing Units (NPUs), with their excellent energy efficiency and architectural flexibility, offer a strategically valuable technical path. However, deploying large models in an ARM-NPU heterogeneous environment faces severe challenges, including complex operator mapping, difficulties in optimizing training strategies, inefficient inference scheduling, and a lack of performance evaluation standards. To solve this, we propose UniOpt, a unified end-to-end optimization framework built on four synergistic pillars. Our process begins with ADAM (ARM-NPU Aware Deep operator analyzer), a Transformer-based model that predicts operator performance and pinpoints hardware-specific bottlenecks. The insights from ADAM directly inform HATS (Heterogeneity-Aware Training Strategy). HATS integrates multi-fidelity Bayesian optimization with deep reinforcement learning to discover near-optimal training hyperparameters and parallelism strategies. For efficient deployment, DOSA (Dynamic On-device Scheduling and Optimization for AI) acts as an adaptive inference scheduler, intelligently balancing throughput and latency via dynamic batching and resource allocation. To validate this entire pipeline, we establish ANPU-Bench, the first comprehensive ARM+NPUspecific benchmark suite for large models. In a Huawei Kunpeng+Ascend production cluster, UniOpt improves largemodel training speed by 20-40%, cuts inference latency by 15-35%, and raises memory utilization to 82%, while boosting energy efficiency by 20-40%. UniOpt also has been deployed and validated in high-demand scenarios, including the National AI Chip Adaptation Center and China Construction Bank's large model services, with daily service calls exceeding one hundred thousand.</jats:p>",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:33.106189Z"
+  },
+  {
+   "title": "Securing a trusted hardware environment (Trusted Execution Environment)",
+   "url": "https://theses.fr/2018MONTS053",
+   "snippet": "<jats:title>Sécurisation d'un environnement matériel de confiance (Trusted Execution Environement)</jats:title> <jats:p xml:lang=\"fr\">Ce travail de thèse a pour cadre le projet Trusted Environment Execution eVAluation (TEEVA) (projet français FUI n°20 de Janvier 2016 à Décembre 2018) qui vise à évaluer deux solutions alternatives de sécurisation des plateformes mobiles, l’une est purement logicielle, la Whitebox Crypto, alors que l’autre intègre des éléments logiciels et matériels, le Trusted Environment Execution (TEE). Le TEE s’appuie sur la technologie TrustZone d’ARM disponible sur de nombreux chipsets du marché tels que des smartphones et tablettes Android. Cette thèse se concentre sur l’architecture TEE, l’objectif étant d’analyser les menaces potentielles liées aux infrastructures de test/debug classiquement intégrées dans les circuits pour contrôler la conformité fonctionnelle après fabrication.Le test est une étape indispensable dans la production d’un circuit intégré afin d’assurer fiabilité et qualité du produit final. En raison de l’extrême complexité des circuits intégrés actuels, les procédures de test ne peuvent pas reposer sur un simple contrôle des entrées primaires avec des patterns de test, puis sur l’observation des réponses de test produites sur les sorties primaires. Les infrastructures de test doivent être intégrées dans le matériel au moment du design, implémentant les techniques de Design-for-Testability (DfT). La technique DfT la plus commune est l’insertion de chaînes de scan. Les registres sont connectés en une ou plusieurs chaîne(s), appelé chaîne(s) de scan. Ainsi, un testeur peut contrôler et observer les états internes du circuit à travers les broches dédiées. Malheureusement, cette infrastructure de test peut aussi être utilisée pour extraire des informations sensibles stockées ou traitées dans le circuit, comme par exemple des données fortement corrélées à une clé secrète. Une attaque par scan consiste à récupérer la clé secrète d’un crypto-processeur grâce à l’observation de résultats partiellement encryptés.Des expérimentations ont été conduites sur la carte électronique de démonstration avec le TEE afin d’analyser sa sécurité contre une attaque par scan. Dans la carte électronique de démonstration, une contremesure est implémentée afin de protéger les données sensibles traitées et sauvegardées dans le TEE. Les accès de test sont déconnectés, protégeant contre les attaques exploitant les infrastructures de test, au dépend des possibilités de test, diagnostic et debug après mise en service du circuit. Les résultats d’expérience ont montré que les circuits intégrés basés sur la technologie TrustZone ont besoin d’implanter une contremesure qui protège les données extraites des chaînes de scan. Outre cette simple contremesure consistant à éviter l’accès aux chaînes de scan, des contremesures plus avancées ont été développées dans la littérature pour assurer la sécurité tout en préservant l’accès au test et au debug. Nous avons analysé un état de l’art des contremesures contre les attaques par scan. De cette étude, nous avons proposé une nouvelle contremesure qui préserve l’accès aux chaînes de scan tout en les protégeant, qui s’intègre facilement dans un système, et qui ne nécessite aucun redesign du circuit après insertion des chaînes de scan tout en préservant la testabilité du circuit. Notre solution est basée sur l’encryption du canal de test, elle assure la confidentialité des communications entre le circuit et le testeur tout en empêchant son utilisation par des utilisateurs non autorisés. Plusieurs architectures ont été étudiées, ce document rapporte également les avantages et les inconvénients des solutions envisagées en terme de sécurité et de performance.</jats:p>",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761551Z"
+  },
+  {
+   "title": "An Exploratory Study of Attestation Mechanisms for Trusted Execution Environments",
+   "url": "http://arxiv.org/abs/2204.06790v2",
+   "snippet": "Attestation is a fundamental building block to establish trust over software systems. When used in conjunction with trusted execution environments, it guarantees that genuine code is executed even when facing strong attackers, paving the way for adoption in several sensitive application domains. This paper reviews existing remote attestation principles and compares the functionalities of current trusted execution environments as Intel SGX, Arm TrustZone and AMD SEV, as well as emerging RISC-V solutions.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761608Z"
+  },
+  {
+   "title": "https://sciproj.ptcris.pt/81171DFA",
+   "url": "https://sciproj.ptcris.pt/81171DFA",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761646Z"
+  },
+  {
+   "title": "SoK: Hardware Defenses Against Speculative Execution Attacks",
+   "url": "http://arxiv.org/abs/2301.03724v1",
+   "snippet": "Speculative execution attacks leverage the speculative and out-of-order execution features in modern computer processors to access secret data or execute code that should not be executed. Secret information can then be leaked through a covert channel. While software patches can be installed for mitigation on existing hardware, these solutions can incur big performance overhead. Hardware mitigation is being studied extensively by the computer architecture community. It has the benefit of preserving software compatibility and the potential for much smaller performance overhead than software solutions. This paper presents a systematization of the hardware defenses against speculative execution attacks that have been proposed. We show that speculative execution attacks consist of 6 critical attack steps. We propose defense strategies, each of which prevents a critical attack step from happening, thus preventing the attack from succeeding. We then summarize 20 hardware defenses and overhead-reducing features that have been proposed. We show that each defense proposed can be classified under one of our defense strategies, which also explains why it can thwart the attack from succeeding. We discuss the scope of the defenses, their performance overhead, and the security-performance trade-offs that can be made.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761663Z"
+  },
+  {
+   "title": "TNPU: Supporting Trusted Execution with Tree-less Integrity Protection for Neural Processing Unit",
+   "url": "http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9773211",
+   "snippet": "As neural processing units (NPUs) for machine learning inference have been incorporated into a wide range of system-on-a-chips, NPUs are processing more and more mission-critical computations such as autonomous driving. With the increasing application scenarios, securing NPU operations from potential attacks has become crucial for the safety of the entire system. To address the security challenges of NPU operations, this study investigates how the trusted execution technology can be extended to harden the NPU execution by hardware supports. This paper proposes trusted NPU (TNPU) which supports trusted execution for NPUs integrated in a processor. For securing NPUs, a key performance challenge is in the encryption and integrity protection for external memory. This work proposes a novel tree-less integrity protection by exploiting the data flow semantics of DNN computation. The tree-less integrity protection maintains a version number for each tensor or sub-tensor inside the CPU enclave which drives the NPU computation. By exploiting the data flow of tensor updates, a per-tensor version number can efficiently verify the recency of the data in the tensor. The tree-less integrity protection eliminates performance losses by counter and hash cache misses, which are major performance overheads of hardware-based memory protection. Our evaluation with simulated NPUs shows that the performance overheads for trusted NPUs can be significantly reduced from the prior tree-based design, improving the performance of a single NPU by 10.0% and 7.5% on average over the prior one with two different NPU configurations. When the number of NPUs is increased to three, the performance gains further improve, achieving on average 13.3% and 8.7% improvements.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761680Z"
+  },
+  {
+   "title": "TNPU: Supporting Trusted Execution with Tree-less Integrity Protection for Neural Processing Unit",
+   "url": "https://ieeexplore.ieee.org/document/9773211/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761697Z"
+  },
+  {
+   "title": "Indoor environment data time-series reconstruction using autoencoder neural networks",
+   "url": "http://arxiv.org/abs/2009.08155v2",
+   "snippet": "As the number of installed meters in buildings increases, there is a growing number of data time-series that could be used to develop data-driven models to support and optimize building operation. However, building data sets are often characterized by errors and missing values, which are considered, by the recent research, among the main limiting factors on the performance of the proposed models. Motivated by the need to address the problem of missing data in building operation, this work presents a data-driven approach to fill these gaps. In this study, three different autoencoder neural networks are trained to reconstruct missing short-term indoor environment data time-series in a data set collected in an office building in Aachen, Germany. This consisted of a four year-long monitoring campaign in and between the years 2014 and 2017, of 84 different rooms. The models are applicable for different time-series obtained from room automation, such as indoor air temperature, relative humidity and $CO_{2}$ data streams. The results prove that the proposed methods outperform classic numerical approaches and they result in reconstructing the corresponding variables with average RMSEs of 0.42 °C, 1.30 % and 78.41 ppm, respectively.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:34.761713Z"
+  },
+  {
+   "title": "Bifrost: Hybrid TEE-FHE Inference for Privacy-Preserving Transformer and LLM Serving",
+   "url": "https://arxiv.org/pdf/2606.17421.pdf",
+   "snippet": "Cloud-hosted transformer and large language model (LLM) inference creates a direct confidentiality problem: user prompts may contain sensitive code, business data, personal information, or regulated documents, yet remote serving exposes intermediate state to the cloud software stack and accelerator runtime. Fully homomorphic encryption (FHE) keeps accelerator-side execution ciphertext-only, but end-to-end LLM inference remains expensive because linear layers are interleaved with non-linear, cache-state, and refresh-sensitive operators. CPU trusted execution environments (TEEs) can execute those operators natively, but a CPU TEE alone does not define how an untrusted accelerator should participate. We present Bifrost, a hybrid TEE-FHE serving architecture in which secrets are provisioned only to an attested CPU TEE, while the accelerator, device memory, driver/runtime stack, and host software remain outside the trusted computing base. Bifrost uses FHE as a secure delegation mechanism for projection and feed-forward linear layers on accelerator-backed CKKS, while non-linear operators, attention-side control logic, KV-state transitions, and decrypt-then-encrypt refresh execute inside the CPU TEE. Bifrost+ further applies a prefill/decode split: prompt-side KV state is built inside the CPU TEE, and only decode-side state enters the hybrid ciphertext path. In an estimator-style comparison matching Euston's methodology, Bifrost reduces projected latency by 9.25x on GPT-2 (1.5B) and 9.91x on LLaMA 3 (8B). In direct CKKS/FHE deployments, Bifrost+ reduces TTFT by 14.6-45.8x on GPT-2 (124M) and 15.3-53.4x on Qwen3 (0.6B). The systems lesson is selective encrypted execution: use FHE only where ciphertext-only accelerator delegation is required, and keep non-linear, refresh, and prompt-side work inside the CPU TEE.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201127Z"
+  },
+  {
+   "title": "Intel Gaudi 3 AI Accelerator: Architected for Gen AI Training and Inference",
+   "url": "https://ieeexplore.ieee.org/document/10665178/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201169Z"
+  },
+  {
+   "title": "The CEPC input for the European Strategy for Particle Physics - Accelerator",
+   "url": "http://arxiv.org/abs/1901.03169v1",
+   "snippet": "In this manuscript, we provide a summary of accelerator design and the key challenges of the CEPC accelerator, both of which are laid out in detail in the Conceptual Design Report (CDR) released in November 2018. We also outline future directions and challenges. In the Addendum, we briefly describe the planning and the international organization of the CEPC. The next step for the CEPC team is to perform detailed technical design studies. Effective international collaboration would be crucial at this stage. This submission for consideration by the ESPP is part of our dedicated effort in seeking international collaboration and support.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201192Z"
+  },
+  {
+   "title": "Privacy preserving layer partitioning for Deep Neural Network models",
+   "url": "http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10605543",
+   "snippet": "MLaaS (Machine Learning as a Service) has become popular in the cloud computing domain, allowing users to leverage cloud resources for running private inference of ML models on their data. However, ensuring user input privacy and secure inference execution is essential. One of the approaches to protect data privacy and integrity is to use Trusted Execution Environments (TEEs) by enabling execution of programs in secure hardware enclave. Using TEEs can introduce significant performance overhead due to the additional layers of encryption, decryption, security and integrity checks. This can lead to slower inference times compared to running on unprotected hardware. In our work, we enhance the runtime performance of ML models by introducing layer partitioning technique and offloading computations to GPU. The technique comprises two distinct partitions: one executed within the TEE, and the other carried out using a GPU accelerator. Layer partitioning exposes intermediate feature maps in the clear which can lead to reconstruction attacks to recover the input. We conduct experiments to demonstrate the effectiveness of our approach in protecting against input reconstruction attacks developed using trained conditional Generative Adversarial Network(c-GAN). The evaluation is performed on widely used models such as VGG-16, ResNet-50, and EfficientNetB0, using two datasets: ImageNet for Image classification and TON IoT dataset for cybersecurity attack detection.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201213Z"
+  },
+  {
+   "title": "SCA: A Secure CNN Accelerator for Both Training and Inference",
+   "url": "https://ieeexplore.ieee.org/document/9218752/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201235Z"
+  },
+  {
+   "title": "Colliders",
+   "url": "http://arxiv.org/abs/2011.01638v4",
+   "snippet": "Modern particle physics relies on high energy particle accelerators to provide collisions of various types of elementary particles in order to deduce fundamental laws of physics or properties of individual particles. The only way to generate particle collisions at extremely high energies is to collide particles of counter-rotating beams...called \"particle-colliders\". This write-up gives a short briefing on the physics motivation of various particle colliders ($e^+e^-$ colliders, $pp$ colliders, ...), a summary of the historical evolution and a mathematical treatment to describe collider performance.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201256Z"
+  },
+  {
+   "title": "Bridging HDL Bits and Caffe: An Educational Path to AI Accelerator Design",
+   "url": "https://doi.org/10.1051/shsconf%2F202522301004",
+   "snippet": "An integrated educational pipeline is presented that bridges hardware description language (HDL) exercises with the Caffe deep learning framework, enabling progression from Verilog fundamentals to the deployment of convolutional neural network accelerators on field-programmable gate array (FPGAs). Parameterized, pipelined Verilog modules for convolution, pooling, ReLU activation, and fully connected layers are developed and verified using fixed test vectors. Meanwhile, a LeNet-5 model is defined and trained in Google Colab by using an AccDNN enabled Caffe build. Trained weights are exported, quantized to eight-bit fixed point by using Ristretto, and loaded into Verilog testbenches. A Python based co-simulation harness is provided to automate parameter extraction, regression testing, and bitaccurate comparison of outputs for hundreds of MNIST samples. The entire design is synthesized on an Artix-7 FPGA, achieving 25% LUT utilization, 50% DSP utilization, and 30% block RAM utilization at 100 MHz. An end-to-end inference latency of 0.156 ms is reported, corresponding to a 6,400 images per second throughput. Through the combination of HDL assignments, Caffe-based training, quantization analysis, and FPGA synthesis, learners are equipped with a complete workflow for accelerator design, verification, and performance evaluation. A controlled experiment involved 10 participants show that the proposed method is effective in supporting AI learning.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201276Z"
+  },
+  {
+   "title": "SORT-AI: Accelerator Runtime Coherence in Heterogeneous AI Inference Infrastructure A Structural Analysis of Cross-Layer Instability in Large-Scale Systems",
+   "url": "https://www.preprints.org/manuscript/202603.1614/v1",
+   "snippet": "<jats:p>Large scale AI inference is shifting from relatively homogeneous accelerator fleets toward structurally heterogeneous infrastructure composed of mixed accelerator generations, disaggregated serving paths, virtualized execution layers, and cross environment placement. This transition introduces a class of instability phenomena that does not arise from component failure in isolation, but from cross layer incoherence between accelerator runtimes, network topology, virtualization boundaries, and migration induced reconfiguration. Classical performance metrics such as utilization, average latency, and tokens per second remain necessary, but they do not capture these structural effects because they observe individual layers rather than the coupled system formed across them. This paper develops a vendor agnostic structural analysis of heterogeneous inference infrastructure and argues that runtime coherence functions as a hidden performance variable that conditions effective capacity, tail latency, and cost efficiency before conventional optimization can succeed. The paper introduces a taxonomy of five instability modes, latency asymmetry drift, memory path incoherence, interconnect induced capacity inaccessibility, virtualization induced control distortion, and migration induced runtime reconfiguration risk. It then maps these modes to four diagnostic domains, accelerator runtime control, structural network scalability, virtualization overhead stability, and structural cloud migration risk. The contribution is analytical rather than prescriptive. It does not propose implementation mechanisms or vendor specific remedies, but provides a research framework for identifying where and why heterogeneous inference systems produce emergent instability under scale.</jats:p>",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:36.201296Z"
+  },
+  {
+   "title": "Plug’n’Trust: Fine-Grained USB Device Isolation for ARM TrustZone",
+   "url": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220%2F0014249900004061",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529690Z"
+  },
+  {
+   "title": "On-Device Machine Learning: An Algorithms and Learning Theory Perspective",
+   "url": "http://arxiv.org/abs/1911.00623v2",
+   "snippet": "The predominant paradigm for using machine learning models on a device is to train a model in the cloud and perform inference using the trained model on the device. However, with increasing number of smart devices and improved hardware, there is interest in performing model training on the device. Given this surge in interest, a comprehensive survey of the field from a device-agnostic perspective sets the stage for both understanding the state-of-the-art and for identifying open challenges and future avenues of research. However, on-device learning is an expansive field with connections to a large number of related topics in AI and machine learning (including online learning, model adaptation, one/few-shot learning, etc.). Hence, covering such a large number of topics in a single survey is impractical. This survey finds a middle ground by reformulating the problem of on-device learning as resource constrained learning where the resources are compute and memory. This reformulation allows tools, techniques, and algorithms from a wide variety of research areas to be compared equitably. In addition to summarizing the state-of-the-art, the survey also identifies a number of challenges and next steps for both the algorithmic and theoretical aspects of on-device learning.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529737Z"
+  },
+  {
+   "title": "Machine Learning for Low-Latency Communications (Learning to compress for multi-device cooperative edge inference)",
+   "url": "https://linkinghub.elsevier.com/retrieve/pii/B9780443220739000183",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529765Z"
+  },
+  {
+   "title": "Changing Data Sources in the Age of Machine Learning for Official Statistics",
+   "url": "http://arxiv.org/abs/2306.04338v1",
+   "snippet": "Data science has become increasingly essential for the production of official statistics, as it enables the automated collection, processing, and analysis of large amounts of data. With such data science practices in place, it enables more timely, more insightful and more flexible reporting. However, the quality and integrity of data-science-driven statistics rely on the accuracy and reliability of the data sources and the machine learning techniques that support them. In particular, changes in data sources are inevitable to occur and pose significant risks that are crucial to address in the context of machine learning for official statistics. This paper gives an overview of the main risks, liabilities, and uncertainties associated with changing data sources in the context of machine learning for official statistics. We provide a checklist of the most prevalent origins and causes of changing data sources; not only on a technical level but also regarding ownership, ethics, regulation, and public perception. Next, we highlight the repercussions of changing data sources on statistical reporting. These include technical effects such as concept drift, bias, availability, validity, accuracy and completeness, but also the neutrality and potential discontinuation of the statistical offering. We offer a few important precautionary measures, such as enhancing robustness in both data sourcing and statistical techniques, and thorough monitoring. In doing so, machine learning-based official statistics can maintain integrity, reliability, consistency, and relevance in policy-making, decision-making, and public discourse.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529793Z"
+  },
+  {
+   "title": "Impact of analog memory device failure on in-memory computing inference accuracy",
+   "url": "https://pubs.aip.org/aml/article/1/1/016104/2878715/Impact-of-analog-memory-device-failure-on-in",
+   "snippet": "<jats:p>In-memory computing using analog non-volatile memory (NVM) devices can improve the speed and reduce the latency of deep neural network (DNN) inference. It has been recently shown that neuromorphic crossbar arrays, where each weight is implemented using analog conductance values of phase-change memory devices, achieve competitive accuracy and high power efficiency. However, due to the large amount of NVMs needed and the challenge for making analog NVM devices, these chips typically include some failed devices from fabrication or developed over time. We study the impact of these failed devices on the analog in-memory computing accuracy for various networks. We show that larger networks with fewer reused layers are more tolerable to failed devices. Devices stuck at high resistance states are more tolerable than devices stuck at low resistance states. To improve the robustness of DNNs to defective devices, we develop training methods that add noise and corrupt devices in the weight matrices during network training and show that this can increase the network accuracy in the presence of the failed devices. We also provide estimated maximum defective device tolerance of some common networks.</jats:p>",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529825Z"
+  },
+  {
+   "title": "DOME: Recommendations for supervised machine learning validation in biology",
+   "url": "http://arxiv.org/abs/2006.16189v4",
+   "snippet": "Modern biology frequently relies on machine learning to provide predictions and improve decision processes. There have been recent calls for more scrutiny on machine learning performance and possible limitations. Here we present a set of community-wide recommendations aiming to help establish standards of supervised machine learning validation in biology. Adopting a structured methods description for machine learning based on data, optimization, model, evaluation (DOME) will aim to help both reviewers and readers to better understand and assess the performance and limitations of a method or outcome. The recommendations are formulated as questions to anyone wishing to pursue implementation of a machine learning algorithm. Answers to these questions can be easily included in the supplementary material of published papers.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529851Z"
+  },
+  {
+   "title": "Machine Learning for Prediction and Causal Inference",
+   "url": "https://instats.org/seminar/machine-learning-for-prediction-and-caus-5134",
+   "snippet": "<jats:p>This seminar explores machine learning techniques for prediction and causal inference, where a researcher or decision maker needs to make a prediction or understand the impact of an intervention in a heterogenous population. For example, researchers may want to infer the effect of an economic, educational, or public health intervention, or a firm may seek to understand how a change in pricing will impact aggregate demand. In these cases, the interest may be in an average effect, but also how the effect varies over different segments of the population (i.e., heterogeneity in the effect). This seminar will provide you with the tools to undertake such inquiry using machine learning (ML), while ensuring that you understand and can communicate how the methods work for prediction and causal inference. An official Instats certificate of completion is provided at the conclusion of the seminar. For European PhD students, the seminar offers 2 ECTS Equivalent points.</jats:p>",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529879Z"
+  },
+  {
+   "title": "Protect Data Confidentiality for on-Device Machine Learning Through Split Inference",
+   "url": "https://ieeexplore.ieee.org/document/11119383/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:37.529903Z"
+  },
+  {
+   "title": "Confidential High-Performance Computing in the Public Cloud",
+   "url": "http://arxiv.org/abs/2212.02378v1",
+   "snippet": "High-Performance Computing (HPC) in the public cloud democratizes the supercomputing power that most users cannot afford to purchase and maintain. Researchers have studied its viability, performance, and usability. However, HPC in the cloud has a unique feature -- users have to export data and computation to somewhat untrusted cloud platforms. Users will either fully trust cloud providers to protect from all kinds of attacks or keep sensitive assets in-house instead. With the recent deployment of the Trusted Execution Environment (TEE) in the cloud, confidential computing for HPC in the cloud is becoming practical for addressing users' privacy concerns. This paper discusses the threat models, unique challenges, possible solutions, and significant gaps, focusing on TEE-based confidential HPC computing. We hope this discussion will improve the understanding of this new topic for HPC in the cloud and promote new research directions.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979308Z"
+  },
+  {
+   "title": "Confidential Computing (Confidential computing models)",
+   "url": "https://linkinghub.elsevier.com/retrieve/pii/B9780443540677000061",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979340Z"
+  },
+  {
+   "title": "Ascend-CC: Confidential Computing on Heterogeneous NPU for Emerging Generative AI Workloads",
+   "url": "http://arxiv.org/abs/2407.11888v1",
+   "snippet": "Cloud workloads have dominated generative AI based on large language models (LLM). Specialized hardware accelerators, such as GPUs, NPUs, and TPUs, play a key role in AI adoption due to their superior performance over general-purpose CPUs. The AI models and the data are often highly sensitive and come from mutually distrusting parties. Existing CPU-based TEEs such as Intel SGX or AMD SEV do not provide sufficient protection. Device-centric TEEs like Nvidia-CC only address tightly coupled CPU-GPU systems with a proprietary solution requiring TEE on the host CPU side. On the other hand, existing academic proposals are tailored toward specific CPU-TEE platforms. To address this gap, we propose Ascend-CC, a confidential computing architecture based on discrete NPU devices that requires no trust in the host system. Ascend-CC provides strong security by ensuring data and model encryption that protects not only the data but also the model parameters and operator binaries. Ascend-CC uses delegation-based memory semantics to ensure isolation from the host software stack, and task attestation provides strong model integrity guarantees. Our Ascend-CC implementation and evaluation with state-of-the-art LLMs such as Llama2 and Llama3 shows that Ascend-CC introduces minimal overhead with no changes in the AI software stack.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979374Z"
+  },
+  {
+   "title": "Confidential Computing (Introduction to confidential computing)",
+   "url": "https://linkinghub.elsevier.com/retrieve/pii/B9780443540677000218",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979404Z"
+  },
+  {
+   "title": "Compute and Energy Consumption Trends in Deep Learning Inference",
+   "url": "http://arxiv.org/abs/2109.05472v2",
+   "snippet": "The progress of some AI paradigms such as deep learning is said to be linked to an exponential growth in the number of parameters. There are many studies corroborating these trends, but does this translate into an exponential increase in energy consumption? In order to answer this question we focus on inference costs rather than training costs, as the former account for most of the computing effort, solely because of the multiplicative factors. Also, apart from algorithmic innovations, we account for more specific and powerful hardware (leading to higher FLOPS) that is usually accompanied with important energy efficiency optimisations. We also move the focus from the first implementation of a breakthrough paper towards the consolidated version of the techniques one or two year later. Under this distinctive and comprehensive perspective, we study relevant models in the areas of computer vision and natural language processing: for a sustained increase in performance we see a much softer growth in energy consumption than previously anticipated. The only caveat is, yet again, the multiplicative factor, as future AI increases penetration and becomes more pervasive.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979437Z"
+  },
+  {
+   "title": "Confidential Computing (Confidential computing TEE-IO model)",
+   "url": "https://linkinghub.elsevier.com/retrieve/pii/B9780443540677000073",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979468Z"
+  },
+  {
+   "title": "Machine Learning with Confidential Computing: A Systematization of Knowledge",
+   "url": "http://arxiv.org/abs/2208.10134v3",
+   "snippet": "Privacy and security challenges in Machine Learning (ML) have become increasingly severe, along with ML's pervasive development and the recent demonstration of large attack surfaces. As a mature system-oriented approach, Confidential Computing has been utilized in both academia and industry to mitigate privacy and security issues in various ML scenarios. In this paper, the conjunction between ML and Confidential Computing is investigated. We systematize the prior work on Confidential Computing-assisted ML techniques that provide i) confidentiality guarantees and ii) integrity assurances, and discuss their advanced features and drawbacks. Key challenges are further identified, and we provide dedicated analyses of the limitations in existing Trusted Execution Environment (TEE) systems for ML use cases. Finally, prospective works are discussed, including grounded privacy definitions for closed-loop protection, partitioned executions of efficient ML, dedicated TEE-assisted designs for ML, TEE-aware ML, and ML full pipeline guarantees. By providing these potential solutions in our systematization of knowledge, we aim to build the bridge to help achieve a much stronger TEE-enabled ML for privacy guarantees without introducing computation and system costs.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:40.979503Z"
+  },
+  {
+   "title": "Secure Obfuscated Hardware using ARM TrustZone",
+   "url": "http://hdl.handle.net/20.500.12680/n870zx299",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.564772Z"
+  },
+  {
+   "title": "Secure Edge Computing with ARM TrustZone",
+   "url": "http://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220%2F0006308601020109",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.564875Z"
+  },
+  {
+   "title": "TruzCall: Secure VoIP Calling on Android using ARM TrustZone",
+   "url": "https://ieeexplore.ieee.org/document/9042945/",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.564947Z"
+  },
+  {
+   "title": "Learning Curves for Decision Making in Supervised Machine Learning: A Survey",
+   "url": "http://arxiv.org/abs/2201.12150v2",
+   "snippet": "Learning curves are a concept from social sciences that has been adopted in the context of machine learning to assess the performance of a learning algorithm with respect to a certain resource, e.g., the number of training examples or the number of training iterations. Learning curves have important applications in several machine learning contexts, most notably in data acquisition, early stopping of model training, and model selection. For instance, learning curves can be used to model the performance of the combination of an algorithm and its hyperparameter configuration, providing insights into their potential suitability at an early stage and often expediting the algorithm selection process. Various learning curve models have been proposed to use learning curves for decision making. Some of these models answer the binary decision question of whether a given algorithm at a certain budget will outperform a certain reference performance, whereas more complex models predict the entire learning curve of an algorithm. We contribute a framework that categorises learning curve approaches using three criteria: the decision-making situation they address, the intrinsic learning curve question they answer and the type of resources they use. We survey papers from the literature and classify them into this framework.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.564983Z"
+  },
+  {
+   "title": "Embedded and Real-Time Operating Systems (ARM TrustZone and Secure Operating Systems)",
+   "url": "https://link.springer.com/10.1007/978-3-031-28701-5_12",
+   "snippet": null,
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.565020Z"
+  },
+  {
+   "title": "Active learning for data streams: a survey",
+   "url": "http://arxiv.org/abs/2302.08893v4",
+   "snippet": "Online active learning is a paradigm in machine learning that aims to select the most informative data points to label from a data stream. The problem of minimizing the cost associated with collecting labeled observations has gained a lot of attention in recent years, particularly in real-world applications where data is only available in an unlabeled form. Annotating each observation can be time-consuming and costly, making it difficult to obtain large amounts of labeled data. To overcome this issue, many active learning strategies have been proposed in the last decades, aiming to select the most informative observations for labeling in order to improve the performance of machine learning models. These approaches can be broadly divided into two categories: static pool-based and stream-based active learning. Pool-based active learning involves selecting a subset of observations from a closed pool of unlabeled data, and it has been the focus of many surveys and literature reviews. However, the growing availability of data streams has led to an increase in the number of approaches that focus on online active learning, which involves continuously selecting and labeling observations as they arrive in a stream. This work aims to provide an overview of the most recently proposed approaches for selecting the most informative observations from data streams in real time. We review the various techniques that have been proposed and discuss their strengths and limitations, as well as the challenges and opportunities that exist in this area of research.",
+   "content": null,
+   "source": "searxng",
+   "retrieved_at": "2026-11-06T06:38:44.565058Z"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "https://openalex.org/W123",
+  "title": "Example Paper on Side Channels",
+  "publication_year": 2024,
+  "cited_by_count": 40,
+  "doi": "https://doi.org/10.1234/example",
+  "primary_location": {"source": {"display_name": "USENIX Security"}},
+  "authorships": [
+    {"author": {"display_name": "Alice"}},
+    {"author": {"display_name": "Bob"}}
+  ],
+  "best_oa_location": {"pdf_url": "https://example.org/paper.pdf"},
+  "abstract_inverted_index": {
+    "This": [0], "is": [1], "an": [2], "abstract": [3],
+    "about": [4], "security.": [5]
+  }
+}
